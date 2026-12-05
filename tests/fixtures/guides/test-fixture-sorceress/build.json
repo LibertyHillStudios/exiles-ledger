@@ -1,0 +1,51 @@
+{
+ "source": {
+  "name": "TEST FIXTURE: made-up Sorceress guide (not real advice)",
+  "author": "test fixture",
+  "url": "https://example.invalid/test-fixture-guide",
+  "video": null,
+  "documentVersion": 0,
+  "updatedAt": "2026-12-02T00:00:00Z",
+  "importedAt": "2026-12-02T00:00:00Z",
+  "tags": ["class: Sorceress", "ascendancy: Stormweaver"],
+  "fixture": true
+ },
+ "overview": "A made-up guide used only by the tests. It is not a real build and is never shown as advice: the companion loads a guide marked as a fixture in test mode only.",
+ "howItWorks": "Test fixture. It has one level bracket, one made-up skill with one made-up support, two pieces of gear and a two point path on the passive tree. It has no notes.json, so it proves a guide gives advice from its data alone.",
+ "brackets": [
+  {
+   "id": "0",
+   "title": "lvl 1-40 (fixture)",
+   "levels": { "from": 1, "to": 40 },
+   "summary": "Test fixture bracket.",
+   "equipment": {
+    "slots": {
+     "helmet": { "name": "Fixture Helm", "slug": "fixture-helm", "unique": false, "itemClass": "helmets", "mods": ["+40 to maximum Life"], "stats": {}, "runes": [], "tradeQuery": null },
+     "boots": { "name": "Fixture Boots", "slug": "fixture-boots", "unique": false, "itemClass": "boots", "mods": ["25% increased Movement Speed"], "stats": {}, "runes": [], "tradeQuery": null }
+    },
+    "priority": [],
+    "weaponSet2Note": null,
+    "notes": ""
+   },
+   "skills": {
+    "requirements": null,
+    "gems": [{ "skill": "Fixture Bolt", "slug": "fixture-bolt", "level": null, "weaponSet": null, "supports": ["Fixture Support I"] }],
+    "priority": [],
+    "notes": ""
+   },
+   "passives": {
+    "main": [28370, 11916, 50609],
+    "mainOrder": [{ "id": 50609, "name": "Hard to Kill", "type": "notable" }],
+    "weaponSet1": [],
+    "weaponSet2": [],
+    "ascendancy": [],
+    "ascendancyOrder": [],
+    "attributes": {},
+    "jewels": [],
+    "notes": ""
+   }
+  }
+ ],
+ "questRewards": [],
+ "pobCode": null
+}

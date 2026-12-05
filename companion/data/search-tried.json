@@ -1,0 +1,21 @@
+{
+  "about": "What the game's Highlight Items box was seen to do with these strings in a stash tab. A string is called tried on the page when it has no more quoted terms than a string listed under worked and every sign in it is in one of those strings.",
+  "gameVersion": "0.5.5h",
+  "effect": "The game dims every item that does not match and leaves the matches as they were.",
+  "worked": [
+    "\"s: Rings\"",
+    "\"[2-4]\\d% to.*res\"",
+    "\"s: Rings\" \"mana\"",
+    "\"s: (Helmets|Belts|Amulets)\" \"^\\+.*maximum Life$\"",
+    "\"fire\" \"res\""
+  ],
+  "failedWhy": "A string that holds a no-break space matches nothing. Text copied from a web page often holds them; with ordinary spaces the same strings are taken.",
+  "workedHow": {
+    "\"s: Rings\"": "Every ring in the tab was left undimmed and nothing else.",
+    "\"s: Rings\" \"mana\"": "The rings with a mana line were left: two terms together work.",
+    "\"s: (Helmets|Belts|Amulets)\" \"^\\+.*maximum Life$\"": "A helmet and an amulet with flat maximum Life were left: an alternation in brackets and the anchors ^ and $ work.",
+    "\"fire\" \"res\"": "The items with a fire resistance line were left: two plain words work.",
+    "\"[2-4]\\d% to.*res\"": "The items with a resistance of 20% to 49% were left: a character class and \\d work."
+  },
+  "notTried": "Three terms together, and signs no working string used, have not been tried."
+}

@@ -1,0 +1,114 @@
+/* The Bosses section. Same materials as the rest of the page (app.css): the game's header plate
+   and item separator, dark see-through surfaces, gilt kept to lines, type and small fittings.
+   It is read on a second screen in the middle of a fight, so the boss's name and the steps are
+   large and the lines short. */
+
+/* The boss for where you are: a framed card, name in foil, steps in large type. */
+.bt-lead { padding: 22px 28px 20px; margin-bottom: 22px; }
+.bt-lead.live { animation: glow 3.4s ease-in-out infinite; }
+.bt-eyebrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.bt-area { font: 500 1.02rem var(--display); letter-spacing: 0.06em; color: var(--ash); }
+.bt-name { margin: 10px 0 0; font: 600 clamp(2.1rem, 4.6vw, 3.6rem)/1.02 var(--display); font-variant-numeric: lining-nums; letter-spacing: 0.02em; text-wrap: balance; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.85)); overflow-wrap: anywhere; padding-bottom: 0.06em; }
+.bt-sep { height: 10px; margin: 12px 0 14px; max-width: 420px; background: url(/art/ui/itemsseparatorunique.png) left center / 100% 100% no-repeat; opacity: 0.9; }
+
+/* Beside the steps on a wide screen: the act's bosses in order on one gilt thread, the one in
+   front of the player lit. Left out on a narrow screen, where the folded list below says the same. */
+.bt-lead-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 48px; align-items: start; }
+.bt-way { display: none; }
+@media (min-width: 1100px) {
+  .bt-lead-cols { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
+  .bt-way { display: block; padding: 2px 0 2px 28px; border-left: 1px solid var(--line); }
+  .bt-way > .label { margin-bottom: 10px; }
+  .bt-way ol { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 2px; }
+  .bt-way ol::before { content: ''; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 1px; background: linear-gradient(var(--gilt-lo), rgba(200, 169, 106, 0.12)); }
+  .bt-way li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 5px 10px 5px 0; }
+  /* The diamond is a turned square behind the number, which stays upright. */
+  .bt-way-n { position: relative; z-index: 1; width: 26px; height: 26px; display: grid; place-items: center; font: 600 0.78rem/1 var(--display); font-variant-numeric: lining-nums; color: var(--ash); }
+  .bt-way-n::before { content: ''; position: absolute; z-index: -1; inset: 4px; transform: rotate(45deg); background: #0a0b0f; border: 1px solid var(--line-2); }
+  .bt-way-name { font: 600 0.98rem/1.22 var(--display); letter-spacing: 0.02em; color: var(--parch); min-width: 0; }
+  .bt-way-name small { display: block; font: 400 0.82rem var(--body); letter-spacing: 0; color: var(--dim); }
+  .bt-way li.seen .bt-way-name { color: var(--ash); }
+  .bt-way li.lead { background: linear-gradient(90deg, rgba(200, 169, 106, 0.1), transparent 85%); }
+  .bt-way li.lead .bt-way-n { color: var(--gilt-hi); }
+  .bt-way li.lead .bt-way-n::before { border-color: var(--gilt); box-shadow: 0 0 12px rgba(200, 169, 106, 0.35); }
+  .bt-way li.lead .bt-way-name { color: var(--gilt-hi); }
+}
+
+/* Numbered steps: a gilt diamond, then one short line in large type. */
+.bt-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: bt; }
+.bt-steps > li { counter-increment: bt; position: relative; padding-left: 52px; max-width: 64ch; }
+/* The diamond is a turned square with a gilt edge; the number sits upright on top of it. */
+.bt-steps > li::before { content: ''; position: absolute; left: 6px; top: 0.32em; width: 24px; height: 24px; transform: rotate(45deg); background: #0a0b0f; border: 1px solid var(--gilt); box-shadow: 0 0 12px rgba(200, 169, 106, 0.3), inset 0 0 0 2px #0a0b0f, inset 0 0 0 3px rgba(200, 169, 106, 0.25); }
+.bt-steps > li::after { content: counter(bt); position: absolute; left: 0; top: 0.32em; width: 36px; height: 24px; display: grid; place-items: center; font: 600 1rem/1 var(--display); font-variant-numeric: lining-nums; color: var(--gilt-hi); }
+.bt-step { font: 500 clamp(1.16rem, 1.7vw, 1.42rem)/1.32 var(--body); color: var(--parch); }
+.bt-steps.small { gap: 9px; }
+.bt-steps.small > li { padding-left: 40px; }
+.bt-steps.small > li::before { left: 5px; width: 17px; height: 17px; top: 0.3em; }
+.bt-steps.small > li::after { width: 27px; height: 17px; font-size: 0.8rem; top: 0.3em; }
+.bt-steps.small .bt-step { font-size: 1.02rem; line-height: 1.4; }
+
+/* The source control under each step: the quoted sentence, the site, the page's date. */
+.bt-src { margin-top: 3px; font-size: 0.86rem; }
+.bt-src summary { cursor: pointer; width: fit-content; list-style: none; display: inline-flex; align-items: center; gap: 8px; font: 500 0.7rem/1.6 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gilt); }
+.bt-src summary::-webkit-details-marker { display: none; }
+.bt-src summary::before { content: ''; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.bt-src[open] summary::before { transform: rotate(45deg); }
+.bt-src summary:hover { color: var(--gilt-hi); }
+.bt-old-dot { letter-spacing: 0.1em; color: var(--ember); }
+.bt-old-dot::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: var(--ember); vertical-align: 1px; }
+.bt-src ul { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 10px; }
+.bt-src li { padding: 9px 12px; background: rgba(6, 7, 10, 0.72); box-shadow: inset 0 0 0 1px var(--line); border-left: 2px solid var(--gilt-lo); }
+.bt-src blockquote { margin: 0; font: italic 400 0.98rem/1.45 var(--body); color: var(--parch); }
+.bt-src blockquote::before { content: '\201C'; color: var(--gilt); }
+.bt-src blockquote::after { content: '\201D'; color: var(--gilt); }
+.bt-cite { margin-top: 5px; color: var(--ash); }
+.bt-cite a { font-weight: 500; }
+.bt-cite span { color: var(--dim); }
+.bt-older { margin-top: 6px; padding: 4px 9px; color: #f2c29c; border-left: 2px solid var(--ember); background: rgba(232, 112, 63, 0.08); }
+
+.bt-more { margin-top: 14px; }
+.bt-more > summary, .bt-act > summary { cursor: pointer; width: fit-content; color: var(--gilt); font: 500 0.95rem var(--display); font-variant-numeric: lining-nums; letter-spacing: 0.06em; }
+.bt-more > summary:hover, .bt-act > summary:hover { color: var(--gilt-hi); }
+.bt-more > ol { margin-top: 12px; }
+.bt-class > summary { color: var(--sapphire); }
+.bt-reward { margin-top: 14px; color: var(--parch); font-size: 0.95rem; }
+.bt-reward b { font: 500 0.7rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gilt); margin-right: 4px; }
+.bt-reward span, .bt-fine { color: var(--dim); font-size: 0.84rem; }
+.bt-fine { margin-top: 14px; }
+.bt-done { font: 600 1.2rem var(--display); color: var(--parch); margin-bottom: 16px; }
+
+/* Small marks: where you are, next, visited, optional. */
+.bt-tag { display: inline-block; padding: 1px 8px; font: 500 0.66rem/1.6 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line-2); color: var(--ash); white-space: nowrap; }
+.bt-tag.here { color: var(--sapphire); border-color: rgba(93, 178, 255, 0.5); }
+.bt-tag.next { color: var(--gilt-hi); border-color: var(--gilt); }
+.bt-tag.seen { color: var(--dim); border-color: var(--line); }
+.bt-tag.opt { color: var(--ash); border-style: dashed; }
+
+/* The rest of the act, folded. */
+.bt-act { margin-top: 4px; }
+.bt-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.bt-row > details { background: rgba(6, 7, 10, 0.62); box-shadow: inset 0 0 0 1px var(--line); }
+.bt-row.lead > details { box-shadow: inset 0 0 0 1px var(--gilt-lo), inset 0 0 24px rgba(200, 169, 106, 0.06); }
+.bt-row > details > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 12px; }
+.bt-row > details > summary::-webkit-details-marker { display: none; }
+.bt-row > details[open] > summary { border-bottom: 1px solid var(--line); }
+.bt-n { font: 600 0.95rem var(--display); font-variant-numeric: lining-nums; color: var(--gilt); text-align: center; }
+.bt-row-name { font: 600 1.02rem/1.25 var(--display); letter-spacing: 0.02em; color: var(--parch); min-width: 0; }
+.bt-row.seen .bt-row-name { color: var(--ash); }
+.bt-row-name small { display: block; font: 400 0.86rem var(--body); letter-spacing: 0; color: var(--dim); }
+.bt-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.bt-row-body { padding: 12px 14px 14px 54px; }
+.bt-danger + .bt-danger { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(200, 169, 106, 0.08); }
+.bt-what { color: var(--ash); font-size: 0.92rem; margin-bottom: 9px; max-width: 72ch; }
+
+@media (max-width: 640px) {
+  .bt-lead { padding: 18px 16px 16px; }
+  .bt-name { font-size: 2rem; }
+  .bt-steps > li { padding-left: 44px; }
+  .bt-row > details > summary { grid-template-columns: 22px minmax(0, 1fr); }
+  .bt-tags { grid-column: 2; justify-content: flex-start; }
+  .bt-row-body { padding: 12px 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-lead.live { animation: none; }
+}

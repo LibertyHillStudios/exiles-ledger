@@ -1,0 +1,42 @@
+{
+ "_comment": "TEST FIXTURE: a made-up Mobalytics guide document with only the fields tools/import-mobalytics.mjs reads. Not a real guide.",
+ "slugifiedName": "test-fixture-made-up-guide",
+ "version": 3,
+ "updatedAt": "2026-12-01T00:00:00Z",
+ "author": { "name": "test fixture" },
+ "tags": { "data": [{ "groupSlug": "class", "name": "Sorceress" }, { "groupSlug": "ascendancy", "name": "Stormweaver" }] },
+ "data": {
+  "name": "TEST FIXTURE made-up guide",
+  "pobCode": null,
+  "questRewards": { "quests": [{ "quest": { "act": 1, "area": "Fixture Woods", "name": "Fixture Quest" }, "reward": { "bakedDescription": "+10% to Fire Resistance" } }] },
+  "buildVariants": { "values": [
+   {
+    "id": "default-variant",
+    "equipment": {
+     "helmet": { "commonItem": { "name": "Fixture Helm", "slug": "fixture-helm", "isUnique": false, "itemClassSlug": "helmets", "explicitDescriptions": [{ "description": "+40 to maximum Life" }], "stats": [{ "name": "armour", "value": 10 }] }, "runes": [] },
+     "mainHand": { "set1": { "commonItem": { "name": "Fixture Wand", "slug": "fixture-wand", "isUnique": false, "itemClassSlug": "wands", "explicitDescriptions": [] }, "runes": [{ "name": "Fixture Rune" }] } },
+     "priorityList": [{ "type": "helmet", "name": "Fixture Helm", "notes": null, "isExcluded": false }]
+    },
+    "skillGems": { "gemRequirements": { "str": 0, "dex": 0, "int": 20 }, "gems": [{ "activeSkill": { "name": "Fixture Bolt", "gemSlug": "fixture-bolt", "level": 5 }, "subSkills": [{ "gemSlug": "fixture-support-ii" }] }], "priorityGems": [{ "name": "Fixture Bolt", "gemSlug": "fixture-bolt", "parentActiveSkillGemSlug": null, "gemType": "active" }] },
+    "passiveTree": {
+     "mainTree": { "selectedSlugs": ["node-28370", "node-11916", "node-50609"], "priorityList": [{ "slug": "node-50609", "name": "Hard to Kill", "type": "notable" }] },
+     "set1Tree": { "selectedSlugs": [] }, "set2Tree": { "selectedSlugs": [] },
+     "ascendancyTree": { "selectedSlugs": [], "priorityList": [] },
+     "attributeNodes": [{ "nodeSlug": "node-11916", "attribute": "int" }],
+     "jewels": []
+    }
+   },
+   { "id": "late-variant", "equipment": null, "skillGems": null, "passiveTree": null }
+  ] }
+ },
+ "content": [
+  { "id": "w-variants", "__typename": "NgfDocumentCmWidgetContentVariantsV1", "data": { "childrenVariants": [
+   { "id": "default-variant", "title": "lvl 1-20", "description": { "root": { "type": "root", "children": [{ "type": "paragraph", "children": [{ "type": "text", "text": "Fixture summary." }] }] } }, "childrenIds": ["w-eq"] },
+   { "id": "late-variant", "title": "lvl 21 Swap", "description": null, "childrenIds": [] }
+  ] } },
+  { "id": "w-eq", "__typename": "Poe2DocumentUgWidgetEquipmentV1", "data": { "descriptionPoeEquipment": { "root": { "type": "root", "children": [{ "type": "paragraph", "children": [{ "type": "text", "text": "Fixture gear words." }] }] } } } },
+  { "id": "w-over", "__typename": "NgfDocumentCmWidgetRichTextSimplifiedV2", "data": { "title": "Build Overview", "simplifiedContent": { "root": { "type": "root", "children": [{ "type": "paragraph", "children": [{ "type": "text", "text": "Fixture overview." }] }] } } } },
+  { "id": "w-how", "__typename": "NgfDocumentCmWidgetRichTextSimplifiedV2", "data": { "title": "How it Works", "simplifiedContent": { "root": { "type": "root", "children": [{ "type": "paragraph", "children": [{ "type": "text", "text": "Fixture workings." }] }] } } } },
+  { "id": "w-video", "__typename": "NgfDocumentCmWidgetVideoV2", "data": { "videoUrl": "https://example.invalid/fixture-video" } }
+ ]
+}

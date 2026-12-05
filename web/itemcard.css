@@ -1,0 +1,39 @@
+/* The item card: one small card for any item on the page, shown beside it. It takes no click. */
+#itemCard { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; width: min(318px, calc(100vw - 16px)); pointer-events: none; color: var(--parch); }
+#itemCard:popover-open { animation: ic-in 0.09s ease-out both; }
+@keyframes ic-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+/* Solid: at 98% the page's words under the card showed through it as ghost letters. */
+#itemCard .ic, .look-dock .ic { margin: 0; width: auto; max-width: none; border: 1px solid var(--line-2); background: rgb(7, 8, 11); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.78), inset 0 0 0 1px rgba(0, 0, 0, 0.6); }
+#itemCard .gt-head .n, .look-dock .gt-head .n { font-size: 0.98rem; }
+#itemCard .gt-head .b, .look-dock .gt-head .b { font-size: 0.8rem; }
+.ic-top { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px 8px; }
+.ic-art { width: 62px; height: 62px; object-fit: contain; border: 1px solid var(--line); background: radial-gradient(circle at 50% 35%, rgba(40, 44, 60, 0.5), rgba(4, 5, 7, 0.9) 75%); }
+.ic-level { font: 500 0.66rem/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+/* Each part of that line stays whole, its dot with it; a dot left at a line's end is hidden by the page. */
+.ic-part { white-space: nowrap; }
+.ic-part i { font-style: normal; }
+.ic-line { font-size: 0.86rem; line-height: 1.32; color: var(--magic, #8f97ff); }
+.ic-more { font-size: 0.78rem; color: var(--dim); margin-top: 2px; }
+.ic-say { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 12px 0; border-top: 1px solid var(--line); }
+.ic-word { font: 600 1.12rem/1.1 var(--display); letter-spacing: 0.04em; }
+.ic-tag { padding: 2px 6px 1px; border: 1px solid rgba(200, 169, 106, 0.5); color: var(--gilt-hi); font: 500 0.62rem/1.25 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; }
+.ic-why { margin: 5px 12px 0; font-size: 0.86rem; line-height: 1.36; color: var(--parch); }
+.ic-where { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; padding: 7px 12px 9px; border-top: 1px solid var(--line); font: 500 0.68rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ash); }
+.ic-where i { font-style: normal; color: var(--ember); }
+.ic-where i.calm { color: var(--gilt); }
+/* The moment the item itself has been read: the line that says so is lit for a second and a half
+   (one small line changing colour in a corner of the screen was missed). */
+.ic-where i.turned { animation: ic-turned 1.5s ease-out both; }
+@keyframes ic-turned { from { color: #fff8e2; background: rgba(243, 227, 179, 0.3); box-shadow: 0 0 0 4px rgba(243, 227, 179, 0.3), 0 0 16px rgba(243, 227, 179, 0.55); } to { color: var(--gilt); background: rgba(243, 227, 179, 0); box-shadow: 0 0 0 4px rgba(243, 227, 179, 0), 0 0 16px rgba(243, 227, 179, 0); } }
+@media (prefers-reduced-motion: reduce) { #itemCard:popover-open { animation: none; } .ic-where i.turned { animation: none; } }
+.ic-say:last-child, .ic-why:last-child { padding-bottom: 10px; }
+
+/* The item the player is looking at in the game: the same card, in one fixed place on the page. */
+/* Inside the page's frame (the page is 1480 wide at most, its frame 18 from its edge), not across its right border; with room beside
+   the page for the whole card, it stands there and covers nothing. */
+.look-dock { position: fixed; right: calc(max(0px, (100vw - 1480px) / 2) + 32px); bottom: 16px; z-index: 66; width: min(318px, calc(100vw - 16px)); cursor: pointer; }
+.look-dock[hidden] { display: none; }
+/* The label is a strip the card's whole width: beside a short tab, the page's own words behind the card showed through and ran into it. */
+.look-label { display: block; margin-bottom: -1px; padding: 3px 8px 2px; border: 1px solid var(--line-2); border-bottom: 0; background: rgb(7, 8, 11); font: 500 0.62rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gilt); }
+@media (min-width: 2180px) { .look-dock { right: 16px; } }
+@media (max-width: 640px) { .look-dock { right: 8px; bottom: 8px; } }

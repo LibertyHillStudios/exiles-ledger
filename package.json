@@ -1,0 +1,14 @@
+{
+  "name": "exiles-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A companion page for Path of Exile 2: your character, your build guide and your stash on one page.",
+  "license": "Apache-2.0",
+  "repository": "github:LibertyHillStudios/exiles-ledger",
+  "scripts": {
+    "start": "node companion/server.mjs",
+    "test": "node --test tests/"
+  },
+  "engines": { "node": ">=24" }
+}

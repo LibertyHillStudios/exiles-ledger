@@ -1,0 +1,30 @@
+Exile's Ledger
+Copyright 2026 Liberty Hill Studios, LLC
+https://libertyhillstudio.com
+
+Exile's Ledger is made by Liberty Hill Studios, an independent game studio in the Texas Hill Country,
+and is licensed under the Apache License, Version 2.0 (see LICENSE). Anyone who passes on this
+work, changed or not, passes this NOTICE on with it, as section 4(d) of the License requires.
+
+Names and marks
+
+"Liberty Hill Studios" and "Exile's Ledger" are marks of Liberty Hill Studios, LLC. As section 6 of
+the License says, it gives no permission to use them, except to say where this work came from. A
+version you change and pass on goes by its own name.
+
+Other people's work in this repository
+
+- Alegreya Sans, IBM Plex Mono and Spectral SC (web/fonts), SIL Open Font License 1.1: see
+  web/fonts/OFL.txt.
+- companion/data/tree.json, wording.json and gemlevels.json, and the runes, soul cores and idols in
+  stackables.json, are built from the data files of Path of Building Community for Path of Exile 2
+  (https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), MIT License: see
+  companion/data/LICENSE-PathOfBuilding.txt.
+- The currency items, shards and essences in companion/data/stackables.json (names, stack sizes and
+  what each does) are read from https://poe2db.tw by tools/build-stackables.mjs.
+
+The game data in those files, and every name, line of text and number of the game in this
+repository, is Grinding Gear Games'. No art of the game is in this repository.
+
+Path of Exile is a trademark of Grinding Gear Games. This product isn't affiliated with or endorsed
+by Grinding Gear Games in any way.

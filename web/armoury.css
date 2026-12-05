@@ -1,0 +1,190 @@
+/* The Armoury: the doll of what the player wears, and beside it the piece that could take the chosen slot
+   with every number the swap changes. Three colours carry the meaning and nothing else uses them
+   here: green for what gets better, ember for what is lost, amber for a trade to weigh. Gold stays
+   on lines and small fittings, as on the rest of the page. */
+#gear { --gain: #6fd08c; --loss: #e8703f; --trade: #e6b450; --wait: #b9b09b; }
+
+/* ---- the count in the top bar ---- */
+.hud-up { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border: 1px solid var(--line-2); border-radius: 3px; background: rgba(8, 9, 12, 0.7); color: var(--parch); font-size: 0.9rem; text-decoration: none; white-space: nowrap; transition: border-color 0.15s, background 0.15s; }
+.hud-up[hidden] { display: none; }
+.hud-up:hover { color: var(--parch); background: rgba(18, 21, 28, 0.9); }
+.hud-up svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.hud-up.up { border-color: rgba(111, 208, 140, 0.6); } .hud-up.up svg { color: #6fd08c; }
+.hud-up.trade { border-color: rgba(230, 180, 80, 0.6); } .hud-up.trade svg { color: #e6b450; }
+.hud-up.gem svg { color: var(--gilt); }
+
+/* ---- what is waiting, at the head of the section ---- */
+.ar-summary { display: grid; gap: 12px; justify-items: center; margin: 0 0 18px; }
+.ar-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ar-chip { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 8px 11px; border: 1px solid var(--line-2); background: rgba(8, 9, 12, 0.72); border-radius: 3px; cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.ar-chip:hover { transform: translateY(-2px); }
+.ar-chip svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.ar-chip b { font: 500 1.35rem/1 var(--mono); }
+.ar-chip span { color: var(--ash); font-size: 0.92rem; }
+.ar-chip.up { border-color: rgba(111, 208, 140, 0.55); } .ar-chip.up svg, .ar-chip.up b { color: var(--gain); } .ar-chip.up:hover { box-shadow: 0 0 22px rgba(111, 208, 140, 0.22); }
+.ar-chip.trade { border-color: rgba(230, 180, 80, 0.55); } .ar-chip.trade svg, .ar-chip.trade b { color: var(--trade); } .ar-chip.trade:hover { box-shadow: 0 0 22px rgba(230, 180, 80, 0.2); }
+.ar-chip.wait svg, .ar-chip.wait b { color: var(--wait); }
+.ar-chip.gem svg, .ar-chip.gem b { color: var(--gilt-hi); }
+.ar-rarity-list { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; gap: 6px; }
+.ar-rarity-list li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
+.ar-rarity-slot { color: var(--dim); font: 500 0.68rem/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.ar-rarity-list b { font: 500 0.95rem var(--mono); color: var(--gain); }
+.ar-rarity-cost { grid-column: 2 / -1; font-size: 0.84rem; color: var(--ash); }
+.ar-rarity-list .ar-link { text-align: left; }
+@media (max-width: 640px) { .ar-rarity-list li { grid-template-columns: minmax(0, 1fr) auto; } .ar-rarity-slot { grid-column: 1 / -1; } .ar-rarity-cost { grid-column: 1 / -1; } }
+.ar-all { display: grid; gap: 8px; justify-items: center; padding: 12px 18px; border: 1px solid var(--line); background: rgba(8, 9, 12, 0.5); max-width: 100%; }
+.ar-all > ul:not(.ar-cautions) { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+.ar-all > ul:not(.ar-cautions) li { display: inline-flex; align-items: baseline; gap: 7px; font-size: 0.95rem; }
+.ar-all li span { color: var(--ash); } .ar-all li b { font: 500 1rem var(--mono); color: var(--parch); } .ar-all li i { color: var(--dim); font-style: normal; }
+.ar-all li.gain b.to { color: var(--gain); } .ar-all li.loss b.to { color: var(--loss); }
+.ar-fine { color: var(--dim); font-size: 0.86rem; line-height: 1.4; }
+.ar-fresh { text-align: center; max-width: 76ch; }
+.ar-none { color: var(--ash); } .ar-none.lead { font-size: 1.02rem; }
+
+/* ---- the doll and its marks ---- */
+#gear .armoury { grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: start; justify-content: stretch; }
+.ar-left { display: grid; gap: 12px; justify-items: center; position: sticky; top: 78px; }
+#gear .slot.vacant { cursor: pointer; }
+.ar-badge { position: absolute; top: -9px; right: -9px; z-index: 2; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #07080b; border: 1px solid currentColor; box-shadow: 0 0 0 2px #07080b, 0 0 14px currentColor; }
+.ar-badge svg { width: 15px; height: 15px; fill: currentColor; }
+.ar-badge.up { color: var(--gain); } .ar-badge.trade { color: var(--trade); } .ar-badge.wait { color: var(--wait); box-shadow: 0 0 0 2px #07080b; } .ar-badge.gem { color: var(--gilt-hi); box-shadow: 0 0 0 2px #07080b, 0 0 10px rgba(243, 227, 179, 0.5); }
+#gear .slot.has-up { box-shadow: 0 0 0 1px rgba(111, 208, 140, 0.75), 0 0 22px rgba(111, 208, 140, 0.28); }
+#gear .slot.has-trade { box-shadow: 0 0 0 1px rgba(230, 180, 80, 0.7), 0 0 20px rgba(230, 180, 80, 0.22); }
+#gear .slot.sel { box-shadow: 0 0 0 2px var(--gilt-hi), 0 0 28px rgba(243, 227, 179, 0.36); }
+.ar-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 0; padding: 0; list-style: none; max-width: 480px; font-size: 0.82rem; color: var(--dim); }
+.ar-key li { display: inline-flex; align-items: center; gap: 5px; }
+.ar-key svg { width: 14px; height: 14px; fill: currentColor; }
+.ar-key .up svg { color: #6fd08c; } .ar-key .trade svg { color: #e6b450; } .ar-key .wait svg { color: #b9b09b; } .ar-key .gem svg { color: var(--gilt-hi); }
+
+/* ---- the chosen slot ---- */
+.duel { min-width: 0; display: grid; gap: 18px; align-content: start; }
+.duel.enter > * { animation: ar-in 0.32s ease-out both; }
+.duel.enter > :nth-child(2) { animation-delay: 0.04s; } .duel.enter > :nth-child(3) { animation-delay: 0.08s; } .duel.enter > :nth-child(n + 4) { animation-delay: 0.12s; }
+@keyframes ar-in { from { opacity: 0; transform: translateY(8px); } }
+.ar-head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 12px; }
+.ar-head .label { grid-column: 1; }
+.ar-head h3 { grid-column: 1 / -1; font: 600 1.5rem/1.15 var(--display); letter-spacing: 0.04em; color: var(--gilt-hi); }
+.ar-head p { grid-column: 1 / -1; color: var(--ash); max-width: 62ch; }
+.ar-pill { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 8px; border: 1px solid currentColor; border-radius: 20px; font: 500 0.74rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.ar-pill svg { width: 14px; height: 14px; fill: currentColor; }
+.ar-pill.up { color: var(--gain); } .ar-pill.trade { color: var(--trade); } .ar-pill.wait { color: var(--wait); } .ar-pill.gem { color: var(--gilt-hi); } .ar-pill.fine { color: var(--dim); padding-left: 11px; }
+.ar-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ar-tabs button { display: grid; gap: 1px; text-align: left; padding: 6px 12px; border: 1px solid var(--line); background: rgba(8, 9, 12, 0.6); border-radius: 3px; cursor: pointer; font: 500 0.7rem/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.ar-tabs button small { font: 400 0.92rem/1.2 var(--body); letter-spacing: 0; text-transform: none; color: var(--parch); }
+.ar-tabs button.on { border-color: var(--gilt); color: var(--gilt); background: rgba(200, 169, 106, 0.08); }
+
+/* The two pieces face each other: worn on the left, kept on the right, an arrow drawn between. */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 0, rgba(60, 66, 80, 0.26), transparent 70%), rgba(6, 7, 10, 0.55); }
+.vs-side { display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
+.vs-eyebrow { font: 500 0.68rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+.vs-side.new .vs-eyebrow { color: var(--gilt); }
+.vs-art { height: 132px; display: grid; place-items: center; }
+.vs-art img { max-height: 132px; max-width: 150px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85)); }
+.vs-side.worn .vs-art img { opacity: 0.86; }
+.vs-side.new .vs-art img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(243, 227, 179, 0.22)); }
+.vs-name { font: 600 1.02rem/1.2 var(--display); letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.vs-name.r-Normal { color: var(--normal); } .vs-name.r-Magic { color: var(--magic); } .vs-name.r-Rare { color: var(--rare); } .vs-name.r-Unique { color: var(--unique); }
+.vs-arrow svg { width: 110px; height: 22px; fill: none; stroke: var(--gilt); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.duel.enter .vs-arrow svg path:first-child { stroke-dasharray: 104; animation: ar-draw 0.5s 0.1s ease-out both; }
+@keyframes ar-draw { from { stroke-dashoffset: 104; } }
+
+/* What must be read before swapping. */
+.ar-cautions { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ar-cautions li { position: relative; padding: 7px 12px 7px 30px; border-left: 2px solid currentColor; background: rgba(8, 9, 12, 0.6); font-size: 0.95rem; color: var(--ash); }
+.ar-cautions li::before { content: ''; position: absolute; left: 11px; top: 14px; width: 8px; height: 8px; transform: rotate(45deg); background: currentColor; }
+.ar-cautions li.block { color: #ff9a76; } .ar-cautions li.warn { color: #f0c66e; } .ar-cautions li.note { color: var(--dim); }
+
+/* The ledger: one row a number. The bar grows from the middle toward the side that wins. */
+.ledger { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); background: rgba(6, 7, 10, 0.55); }
+.lg-row { display: grid; grid-template-columns: minmax(0, 1.2fr) 5.5ch minmax(70px, 1fr) 5.5ch 7ch; align-items: center; gap: 2px 12px; padding: 8px 14px; border-top: 1px solid rgba(200, 169, 106, 0.1); }
+.lg-row:first-child { border-top: 0; }
+.lg-label { color: var(--parch); }
+.lg-from, .lg-to, .lg-delta { font: 500 0.98rem var(--mono); text-align: right; }
+.lg-from { color: var(--dim); } .lg-to { text-align: left; }
+.lg-delta { font-size: 0.9rem; color: var(--dim); }
+.lg-row.gain .lg-to, .lg-row.gain .lg-delta { color: var(--gain); } .lg-row.loss .lg-to, .lg-row.loss .lg-delta { color: var(--loss); }
+.lg-beam { position: relative; height: 10px; background: linear-gradient(90deg, transparent calc(50% - 1px), rgba(200, 169, 106, 0.5) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), rgba(255, 255, 255, 0.04); }
+.lg-beam i { position: absolute; top: 2px; bottom: 2px; width: calc(var(--w) / 2); }
+.lg-row.gain .lg-beam i { left: 50%; background: linear-gradient(90deg, rgba(111, 208, 140, 0.35), var(--gain)); }
+.lg-row.loss .lg-beam i { right: 50%; background: linear-gradient(270deg, rgba(232, 112, 63, 0.35), var(--loss)); }
+.lg-row.same .lg-beam i { display: none; }
+.duel.enter .lg-beam i { animation: ar-grow 0.45s 0.15s ease-out both; }
+.lg-row.gain .lg-beam i { transform-origin: left; } .lg-row.loss .lg-beam i { transform-origin: right; }
+@keyframes ar-grow { from { transform: scaleX(0); } }
+.lg-total { grid-column: 1 / -1; color: var(--dim); font-size: 0.84rem; }
+.lg-total b { font: 500 0.86rem var(--mono); color: var(--ash); } .lg-total b.gain { color: var(--gain); } .lg-total b.loss { color: var(--loss); } .lg-total i { font-style: normal; }
+.lg-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.lg-words { padding: 10px 14px; border: 1px solid var(--line); background: rgba(6, 7, 10, 0.55); }
+.lg-words h5, .ar-card h5, .ar-gem h5 { margin: 0 0 5px; font: 500 0.7rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.lg-words.gain h5 { color: var(--gain); } .lg-words.loss h5 { color: var(--loss); }
+.lg-words ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 0.95rem; }
+/* A small square in the list's colour, not a plus or a minus: the game's lines open with their own sign, and
+   "+39 to Accuracy Rating" under a plus mark read "+ +39". */
+.lg-words li::before { content: ''; display: inline-block; width: 5px; height: 5px; margin-right: 8px; vertical-align: 0.14em; }
+.lg-words.gain li::before { background: var(--gain); } .lg-words.loss li::before { background: var(--loss); }
+
+/* Why, where, and what the player holds for it. */
+.ar-why, .ar-improve { display: grid; gap: 8px; }
+.ar-why h4, .ar-improve h4 { margin: 0; font: 600 0.95rem/1.2 var(--display); letter-spacing: 0.1em; color: var(--gilt); }
+.ar-why p { color: var(--ash); max-width: 78ch; }
+.ar-where { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.ar-map { --s: 7px; display: grid; grid-template-columns: repeat(var(--cols), var(--s)); grid-template-rows: repeat(var(--rows), var(--s)); gap: 1px; padding: 4px; border: 1px solid var(--line-2); background: repeating-linear-gradient(0deg, rgba(200, 169, 106, 0.07) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, rgba(200, 169, 106, 0.07) 0 1px, transparent 1px 8px), #050608; flex: none; }
+.ar-map i { background: var(--gilt-hi); box-shadow: 0 0 10px var(--gilt-hi); }
+.ar-place b { color: var(--parch); font-weight: 500; }
+.ar-find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.9rem; }
+.ar-find span { color: var(--dim); }
+.ar-find code { font: 400 0.9rem var(--mono); padding: 3px 8px; border: 1px solid var(--line); background: #050608; color: var(--parch); overflow-wrap: anywhere; }
+.ar-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ar-improve > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ar-card { padding: 11px 14px; border: 1px solid var(--line); background: rgba(8, 9, 12, 0.6); display: grid; gap: 6px; align-content: start; }
+.ar-card h5 { color: var(--gilt-hi); margin: 0; }
+.ar-card p { color: var(--ash); font-size: 0.95rem; }
+.ar-wait { color: #f0c66e !important; }
+.ar-held { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ar-open { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; text-align: left; padding: 5px 8px 5px 5px; border: 1px solid var(--line); background: rgba(4, 5, 7, 0.7); cursor: pointer; transition: border-color 0.15s; }
+.ar-open:hover { border-color: var(--line-2); }
+.ar-ico { width: 34px; height: 34px; object-fit: contain; }
+.ar-open span { display: grid; min-width: 0; font-size: 0.93rem; }
+.ar-open b { font-weight: 500; color: var(--parch); } .ar-open em { font-style: normal; color: var(--dim); font-size: 0.82rem; } .ar-open i { font-style: normal; color: #a8e0d2; font-size: 0.88rem; }
+.ar-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.ar-pair.one { grid-template-columns: minmax(0, 430px); }
+.ar-pair .gt { max-width: none; }
+
+/* ---- skill gems ---- */
+.ar-gems { display: grid; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.ar-gems > header { display: grid; gap: 4px; }
+.ar-gems h3 { font: 600 1.2rem/1.2 var(--display); letter-spacing: 0.05em; color: var(--gilt-hi); }
+.ar-gems > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ar-gem { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 16px; border: 1px solid var(--line-2); background: rgba(8, 9, 12, 0.6); }
+.ar-gem.quiet { border-color: var(--line); grid-template-columns: minmax(0, 1fr); }
+.ar-gem-art { width: 62px; height: 62px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px var(--gilt-lo), 0 0 0 4px #08090c, 0 0 0 5px var(--line-2), 0 0 22px rgba(243, 227, 179, 0.16); }
+.ar-gem-art img { width: 100%; height: 100%; object-fit: cover; }
+.ar-gem h5 { color: var(--gilt-hi); font-size: 0.78rem; }
+.ar-gem p { color: var(--ash); font-size: 0.95rem; }
+.ar-link { background: none; border: 0; padding: 0; color: var(--gilt); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ar-link:hover { color: var(--gilt-hi); }
+
+@media (max-width: 1080px) {
+  #gear .armoury { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .ar-left { position: static; }
+}
+@media (max-width: 640px) {
+  .hud-up { order: 4; }
+  .ar-chip { padding: 6px 11px 6px 8px; } .ar-chip b { font-size: 1.15rem; } .ar-chip span { font-size: 0.86rem; }
+  .ar-badge { width: 20px; height: 20px; top: -7px; right: -7px; } .ar-badge svg { width: 12px; height: 12px; }
+  .versus { grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); padding: 12px 8px; gap: 4px; }
+  .vs-arrow svg { width: 34px; } .vs-art { height: 92px; } .vs-art img { max-height: 92px; max-width: 100px; }
+  .vs-name { font-size: 0.9rem; }
+  .lg-row { grid-template-columns: minmax(0, 1fr) auto auto 6.5ch; padding: 8px 10px; gap: 2px 8px; }
+  .lg-from, .lg-to { white-space: nowrap; }
+  .lg-beam { grid-column: 1 / -1; grid-row: 2; }
+  .lg-to::before { content: '→ '; color: var(--dim); }
+  .lg-total { grid-row: 3; }
+  .ar-pair { grid-template-columns: minmax(0, 1fr); }
+  .ar-head h3 { font-size: 1.2rem; }
+  .ar-gems > ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duel.enter > *, .duel.enter .lg-beam i, .duel.enter .vs-arrow svg path:first-child { animation: none; }
+  .ar-chip:hover { transform: none; }
+}

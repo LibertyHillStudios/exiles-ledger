@@ -1,0 +1,321 @@
+/* The Stash section. Same materials as the rest of the page (app.css): dark see-through
+   surfaces, the game's header plate, gilt kept to lines, type and small fittings. The verdict
+   word is large so it reads at a glance on a second screen. */
+#stash .label { display: block; margin-bottom: 10px; }
+.st-fine { color: var(--dim); font-size: 0.86rem; margin-top: 8px; }
+
+/* What is not known: the first thing in the section. */
+.st-unknown-lead { font: 600 1.06rem/1.35 var(--display); letter-spacing: 0.02em; color: var(--parch); }
+
+/* Picks by slot, and the whole set beside them. */
+/* What the picks add up to and the stash searches run across the top; the slots follow in rows of
+   equal height. (A side column left a long empty strip once many slots had picks.) */
+.st-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.st-slot { position: relative; padding: 12px 14px 12px; border: 1px solid var(--line); background: rgba(6, 7, 10, 0.72); }
+.st-slot.go { border-color: rgba(111, 208, 140, 0.35); }
+.st-slot .corner { width: 11px; height: 11px; }
+.st-slot .corner.tl { left: -6px; top: -6px; } .st-slot .corner.tr { right: -6px; top: -6px; }
+.st-slot header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.st-slot h3 { font: 600 1.05rem var(--display); letter-spacing: 0.08em; color: var(--gilt-hi); }
+.st-action { font: 500 0.72rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ash); }
+.st-slot.go .st-action { color: var(--verdant); }
+.st-art { width: 52px; height: 52px; object-fit: contain; border: 1px solid var(--line); background: radial-gradient(circle, rgba(60, 66, 80, 0.35), rgba(4, 5, 7, 0.9) 75%); }
+.st-art-none { display: block; }
+.st-cand-body { min-width: 0; }
+
+/* The verdict: one or two large words, then the one reason. */
+.st-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.st-word { font: 600 1.55rem/1.1 var(--display); letter-spacing: 0.04em; white-space: nowrap; }
+.w-wear { color: var(--verdant); text-shadow: 0 0 18px rgba(111, 208, 140, 0.35); }
+.w-keep { color: var(--gilt-hi); }
+.w-sell { color: var(--ember); }
+.w-ident { color: var(--sapphire); }
+.w-worn { color: var(--dim); }
+.st-reason { color: var(--parch); font-size: 0.95rem; }
+.st-name { margin-top: 4px; font: 600 0.98rem var(--display); letter-spacing: 0.02em; }
+.st-base { font: 400 0.88rem var(--body); color: var(--ash); }
+#stash .r-Normal { color: var(--normal); } #stash .r-Magic { color: var(--magic); } #stash .r-Rare { color: var(--rare); } #stash .r-Unique { color: var(--unique); } #stash .r-Currency { color: #c9b78f; } #stash .r-Gem { color: #1ba29b; }
+.st-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 0.84rem; color: var(--dim); margin-top: 2px; }
+.st-gone { margin-top: 6px; padding: 5px 9px; font-size: 0.86rem; color: #f2c29c; border-left: 2px solid var(--ember); background: rgba(232, 112, 63, 0.08); }
+.st-gone b { color: var(--ember); }
+.st-sold { margin-top: 6px; background: none; border: 1px solid var(--line-2); border-radius: 3px; padding: 3px 10px; font-size: 0.8rem; color: var(--ash); cursor: pointer; }
+.st-sold:hover:not(:disabled) { border-color: var(--ember); color: var(--parch); }
+.st-sold:disabled { opacity: 0.45; cursor: default; }
+.st-more { margin-top: 6px; font-size: 0.88rem; color: var(--ash); }
+.st-more summary { cursor: pointer; color: var(--gilt); width: fit-content; }
+.st-more p { margin-top: 4px; }
+.st-mods { margin: 6px 0 0; padding-left: 16px; color: #9fb3ff; font-size: 0.86rem; }
+
+.st-search { padding: 14px 16px; border: 1px solid var(--line); background: rgba(6, 7, 10, 0.72); margin-bottom: 18px; }
+.st-search ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.st-search li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }
+.st-search code { font: 400 0.84rem/1.4 var(--mono); color: var(--parch); background: rgba(0, 0, 0, 0.45); border: 1px solid var(--line); padding: 6px 8px; overflow-wrap: anywhere; }
+.st-search li p { grid-column: 1 / -1; font-size: 0.86rem; color: var(--ash); }
+
+/* The alt gear box: one card per class, each a ladder of levels. */
+.st-alt { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+.st-alt .st-unknown-lead { margin: 4px 0 8px; }
+.st-alt-classes { margin: 14px 0 12px; }
+.st-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.st-step { display: grid; grid-template-columns: 46px 44px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 0 7px; border-top: 1px solid rgba(200, 169, 106, 0.08); }
+.st-step:first-child { border-top: 0; }
+.st-step .st-art { width: 44px; height: 44px; }
+.st-step.waits, .st-step.stale { opacity: 0.6; }
+.st-lv { display: grid; justify-items: center; gap: 1px; padding-top: 2px; }
+.st-lv i { font: 500 0.6rem/1 var(--mono); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+.st-lv b { font: 500 1.5rem/1.05 var(--mono); color: var(--gilt-hi); }
+.st-step .st-name { margin-top: 0; }
+.st-alt .st-mods b { font-weight: 600; }
+.st-reasons { list-style: none; margin: 2px 0 3px; padding: 0; color: var(--parch); font-size: 0.9rem; line-height: 1.45; }
+.st-reasons b { color: var(--gilt-hi); font-weight: 600; }
+.st-warn { color: var(--gilt-hi); }
+.st-alt-map { margin: 14px 0 4px; max-width: 520px; }
+/* A stash tab or the bag, drawn as the game draws it: a board of cells with each item in its own. */
+.st-grid { --cols: 12; --rows: 12; position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); aspect-ratio: var(--cols) / var(--rows); gap: 2px; padding: 6px; border: 1px solid var(--line-2);
+  background: linear-gradient(rgba(200, 169, 106, 0.07) 1px, transparent 1px) 6px 6px / calc((100% - 12px) / var(--cols)) calc((100% - 12px) / var(--rows)), linear-gradient(90deg, rgba(200, 169, 106, 0.07) 1px, transparent 1px) 6px 6px / calc((100% - 12px) / var(--cols)) calc((100% - 12px) / var(--rows)), radial-gradient(120% 90% at 50% 0%, rgba(40, 34, 24, 0.5), rgba(6, 7, 10, 0.72)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 34px rgba(0, 0, 0, 0.55); }
+.st-tile { position: relative; min-width: 0; min-height: 0; padding: 0; margin: 0; border: 1px solid rgba(200, 169, 106, 0.3); background: radial-gradient(90% 90% at 50% 35%, rgba(46, 52, 70, 0.55), rgba(10, 11, 15, 0.92)); color: inherit; font: inherit; cursor: pointer; overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.st-tile .st-art { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; }
+.st-tile .st-art-none { display: block; }
+.st-tile i { position: absolute; right: 2px; bottom: 1px; font: 500 0.6rem/1 var(--mono); font-style: normal; color: var(--gilt-hi); text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 5px #000; }
+.st-tile:hover { border-color: var(--gilt-hi); box-shadow: 0 0 0 1px rgba(243, 227, 179, 0.5), 0 0 14px rgba(200, 169, 106, 0.45); outline: none; z-index: 2; }
+/* The keyboard's focus is a ring of its own: the glow a pointer gives could not be told from the tile's own border. */
+.st-tile:focus-visible { border-color: var(--gilt-hi); outline: 2px solid #fff3d0; outline-offset: 2px; box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.7), 0 0 18px rgba(243, 227, 179, 0.6); z-index: 3; }
+.st-tile.r-Magic { border-color: rgba(136, 136, 255, 0.5); } .st-tile.r-Rare { border-color: rgba(255, 255, 119, 0.45); } .st-tile.r-Unique { border-color: rgba(175, 96, 37, 0.8); }
+.st-tile.stale { opacity: 0.62; }
+.st-area-list { list-style: none; margin: 0; padding: 10px 12px; columns: 2; border: 1px solid var(--line); background: rgba(6, 7, 10, 0.6); }
+.st-area-list li { break-inside: avoid; padding: 2px 0; }
+.st-board { margin: 18px 0 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.st-tabstrip { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.st-tabbtn { padding: 7px 14px 6px; border: 1px solid var(--line-2); background: rgba(12, 13, 17, 0.7); color: var(--parch); font: 500 0.78rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.st-tabbtn i { margin-left: 8px; font-style: normal; color: var(--gilt); letter-spacing: 0.08em; }
+.st-tabbtn:hover, .st-tabbtn:focus-visible { border-color: var(--gilt-hi); outline: none; }
+.st-tabbtn.on { border-color: var(--gilt-hi); color: var(--gilt-hi); background: linear-gradient(180deg, rgba(200, 169, 106, 0.22), rgba(12, 13, 17, 0.7)); }
+.st-areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px 24px; align-items: start; }
+.st-areas.one { grid-template-columns: minmax(0, 620px); }
+/* One tab opened by itself: its picture, and beside it what it holds by name. */
+/* Rarity gear: a small tag on the piece, and the pieces together in the alt gear section. */
+.st-rarity { display: inline-block; margin-left: 8px; padding: 2px 7px 1px; border: 1px solid rgba(200, 169, 106, 0.55); color: var(--gilt-hi); font: 500 0.66rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; vertical-align: 1px; }
+.st-meta .st-rarity { margin-left: 0; }
+.st-rarity-gear { margin: 14px 0 6px; padding: 12px 14px; border: 1px solid var(--line); background: rgba(6, 7, 10, 0.5); }
+.st-rarity-gear .st-fine { margin: 2px 0 8px; }
+.st-rarity-gear ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 4px 22px; }
+.st-rarity-gear li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.st-rarity-gear li b { font: 500 0.95rem var(--mono); color: var(--gilt-hi); }
+.st-rarity-gear li > span { grid-column: 1 / -1; font-size: 0.8rem; color: var(--dim); }
+.st-rarity-gear .st-open { text-align: left; }
+.st-inside { display: none; }
+@media (min-width: 641px) { .st-inside { display: block; columns: 196px; column-gap: 28px; padding-top: 2px; } }
+@media (min-width: 1081px) {
+  .st-areas.one { grid-template-columns: minmax(0, 1fr); }
+  /* The last row takes the slack when the names run longer than the picture, so nothing under the tab's name is pushed apart. */
+  .st-areas.one .st-area { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); grid-template-rows: repeat(11, auto) 1fr; column-gap: 34px; align-items: start; align-content: start; }
+  .st-areas.one .st-area > * { grid-column: 1; }
+  .st-areas.one .st-area > .st-inside { grid-column: 2; grid-row: 1 / span 12; }
+}
+.st-inside section { break-inside: avoid; margin: 0 0 14px; }
+.st-inside h4 { margin: 0 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--line); font: 500 0.68rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gilt); }
+.st-inside h4 i { margin-left: 6px; font-style: normal; color: var(--dim, #8d8672); }
+.st-inside ul { list-style: none; margin: 0; padding: 0; }
+.st-inside li { padding: 2px 0; line-height: 1.3; }
+.st-inside .st-open { text-decoration: none; display: inline; }
+.st-inside .st-open:hover span:first-child, .st-inside .st-open:focus-visible span:first-child { text-decoration: underline; }
+.st-inside small { margin-left: 7px; font-size: 0.82em; color: var(--dim, #8d8672); }
+/* A tab's name, and under it its one line: the same in every tab, whatever the line's length. */
+.st-area header { display: block; margin-bottom: 8px; }
+.st-area header .st-fine { display: block; margin-top: 4px; min-height: 1.35em; }
+.st-area h3 { margin: 0; font: 600 1.05rem/1.2 var(--display); letter-spacing: 0.08em; color: var(--gilt-hi); }
+.st-area-note { margin-left: 6px; font: 500 0.66rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gilt); }
+.st-area .st-fine { margin: 0; }
+.st-area > .st-fine { margin-top: 8px; }
+/* An item's name anywhere in the section: it opens the item. */
+.st-open { padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; text-transform: inherit; cursor: pointer; text-decoration: underline dotted rgba(200, 169, 106, 0.45); text-underline-offset: 4px; }
+.st-open:hover, .st-open:focus-visible { text-decoration-color: var(--gilt-hi); outline: none; filter: brightness(1.2); }
+/* One item, opened. */
+.st-item { width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line-2); background: rgba(8, 9, 12, 0.96); color: var(--parch); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(0, 0, 0, 0.6); overflow: auto; }
+.st-item::backdrop { background: rgba(2, 3, 5, 0.72); backdrop-filter: blur(3px); }
+.st-item-body { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 22px 28px; padding: 22px 24px 18px; align-items: start; }
+.st-item-bar { grid-column: 1 / -1; position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -22px -24px 0; padding: 12px 24px 11px; border-bottom: 1px solid var(--line-2); background: rgba(8, 9, 12, 0.97); }
+.st-item-name { min-width: 0; font: 600 1.05rem/1.2 var(--display); letter-spacing: 0.06em; overflow-wrap: anywhere; }
+.st-item-facts.wide { grid-column: 1 / -1; }
+.st-item-top { display: grid; gap: 14px; justify-items: center; }
+.st-item-top .st-item-art { width: min(190px, 46vw); height: auto; max-height: 250px; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.8)); }
+.st-item-top .gt { max-width: 100%; box-shadow: none; }
+.st-item-facts { display: grid; gap: 16px; min-width: 0; }
+.st-item-facts section { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.st-item-facts section:last-child { border-bottom: 0; padding-bottom: 0; }
+.st-item-facts h4 { margin: 0 0 6px; font: 500 0.72rem/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gilt); }
+.st-item-facts p { margin: 4px 0; font-size: 0.94rem; line-height: 1.5; }
+.st-item footer { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.st-close { padding: 8px 18px 7px; border: 1px solid var(--line-2); background: rgba(12, 13, 17, 0.8); color: var(--gilt-hi); font: 500 0.76rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.st-close:hover, .st-close:focus-visible { border-color: var(--gilt-hi); outline: none; }
+.st-raw { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--line); background: rgba(4, 5, 7, 0.8); font: 400 0.8rem/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--parch); }
+@media (max-width: 760px) { .st-item-body { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 14px; } .st-item-bar { margin: -16px -14px 0; padding: 10px 14px 9px; } .st-tile i { font-size: 0.52rem; } }
+.st-alt-map figcaption { margin-top: 6px; color: var(--dim); font-size: 0.8rem; }
+.st-kept { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.st-kept ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.st-kept li { display: grid; grid-template-columns: 9.5em minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 7px 4px; border-bottom: 1px solid rgba(200, 169, 106, 0.06); }
+.st-kept li.stale { opacity: 0.72; }
+.st-kept .st-word { font-size: 1.15rem; }
+.st-kname { font: 600 0.95rem var(--display); }
+.st-count { font: 500 0.8rem var(--body, inherit); color: var(--ember); letter-spacing: 0.02em; white-space: nowrap; }
+.st-kept .st-reason { color: var(--ash); font-size: 0.88rem; }
+.st-src { color: var(--dim); font-size: 0.82rem; }
+.st-src b { color: var(--ember); font-weight: 500; }
+.st-kept .link { margin-top: 10px; font-size: 0.9rem; }
+.st-stacks ul { margin: 4px 0 8px; padding-left: 18px; columns: 2; }
+
+@media (max-width: 1340px) {
+  .st-kept li { grid-template-columns: 8.5em minmax(0, 1fr) minmax(0, 1fr); }
+  .st-kept .st-reason { grid-column: 2 / 4; grid-row: 2; }
+}
+@media (max-width: 640px) {
+  .st-picks { grid-template-columns: minmax(0, 1fr); }
+  .st-word { font-size: 1.35rem; }
+  .st-kept li { grid-template-columns: minmax(0, 1fr); }
+  .st-kept .st-word { grid-column: 1; }
+  .st-kept .st-kname, .st-kept .st-reason, .st-kept .st-src { grid-column: 1 / -1; grid-row: auto; }
+  .st-stacks ul { columns: 1; }
+}
+
+/* Where an item is now: one or two large words, and whether a picture showed it (seen) or it was
+   worked out from what moved (likely). */
+.st-place { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.st-place b { font: 600 1.02rem/1.1 var(--display); letter-spacing: 0.04em; color: var(--parch); }
+.st-place i { font: 500 0.66rem var(--mono); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; padding: 1px 5px; border: 1px solid var(--line-2); }
+.st-place.seen b { color: var(--gilt-hi); }
+.st-place.seen i { color: var(--verdant); border-color: rgba(111, 208, 140, 0.4); }
+.st-place.likely b { color: var(--parch); }
+.st-place.likely i { color: #f2c29c; border-color: rgba(232, 112, 63, 0.45); }
+.st-place.none b { color: var(--dim); font-weight: 500; }
+.st-place.k-sold b, .st-place.k-gone b { color: var(--ember); }
+.st-where { display: grid; gap: 1px; }
+.st-unsure { margin-top: 6px; padding: 5px 9px; font-size: 0.86rem; color: #c9d4ff; border-left: 2px solid var(--sapphire); background: rgba(90, 120, 220, 0.08); }
+.st-unsure b { color: var(--sapphire); }
+.st-mods.unsure li { color: var(--ash); }
+.st-mods.unsure span { color: var(--dim); font-size: 0.8rem; }
+
+/* ---- finding things: the search bar, the found list, the list of types ------------------------- */
+.st-finder { display: flex; gap: 10px; align-items: stretch; margin: 4px 0 0; }
+.st-find-box { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px; height: 48px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(20, 22, 30, 0.9), rgba(8, 9, 12, 0.92)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 10px 18px -12px rgba(200, 169, 106, 0.18); transition: border-color 0.15s, box-shadow 0.15s; cursor: text; }
+.st-find-box::before, .st-find-box::after { content: ''; position: absolute; width: 9px; height: 9px; border: 1px solid var(--gilt); pointer-events: none; opacity: 0.9; }
+.st-find-box::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+.st-find-box::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+.st-find-box:focus-within { border-color: var(--gilt-hi); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(243, 227, 179, 0.35), 0 0 22px rgba(200, 169, 106, 0.28); }
+.st-find-box svg, .st-type-btn svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--gilt); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-find-box input { flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--parch); font: 400 1.05rem/1 var(--body, inherit); letter-spacing: 0.01em; -webkit-appearance: none; appearance: none; }
+.st-find-box input::placeholder { color: var(--dim); }
+.st-find-box input::-webkit-search-cancel-button { display: none; }
+.st-key { flex: none; min-width: 22px; padding: 3px 6px 2px; border: 1px solid var(--line-2); color: var(--dim); font: 500 0.72rem/1 var(--mono); text-align: center; }
+.st-find-box:focus-within .st-key, .st-find-clear:not([hidden]) ~ .st-key, .st-find-box:has(.st-find-clear:not([hidden])) .st-key { display: none; }
+.st-find-clear { flex: none; padding: 6px 10px 5px; border: 1px solid var(--line-2); background: rgba(0, 0, 0, 0.35); color: var(--parch); font: 500 0.7rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.st-find-clear:hover, .st-find-clear:focus-visible { border-color: var(--gilt-hi); color: var(--gilt-hi); outline: none; }
+.st-type-btn { flex: none; display: flex; align-items: center; gap: 10px; max-width: 46%; height: 48px; padding: 0 14px 0 16px; border: 1px solid var(--line-2); background: rgba(12, 13, 17, 0.8); color: var(--parch); font: 500 0.78rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.st-type-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-type-btn:hover, .st-type-btn:focus-visible { border-color: var(--gilt-hi); outline: none; }
+.st-type-btn.on { border-color: var(--gilt-hi); color: var(--gilt-hi); background: linear-gradient(180deg, rgba(200, 169, 106, 0.22), rgba(12, 13, 17, 0.8)); }
+
+.st-found { margin: 12px 0 4px; padding: 14px 16px 14px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(16, 18, 25, 0.86), rgba(7, 8, 11, 0.9)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55); }
+.st-found header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 10px; }
+.st-found h3 { margin: 0; font: 600 1.05rem/1.2 var(--display); letter-spacing: 0.08em; color: var(--gilt-hi); }
+.st-found-n { margin-left: 8px; padding: 2px 8px 1px; border: 1px solid var(--line-2); color: var(--parch); font: 500 0.78rem/1 var(--mono); letter-spacing: 0.06em; vertical-align: 2px; }
+.st-order { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.st-orderbtn { height: 30px; padding: 0 11px; border: 1px solid var(--line-2); background: rgba(0, 0, 0, 0.35); color: var(--parch); font: 500 0.7rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.st-orderbtn.on { border-color: var(--gilt-hi); color: var(--gilt-hi); background: rgba(200, 169, 106, 0.12); }
+.st-orderbtn:hover, .st-orderbtn:focus-visible { border-color: var(--gilt-hi); outline: none; }
+.st-results { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 8px 12px; max-height: min(70vh, 640px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--gilt-lo) transparent; }
+.st-result { display: flex; align-items: stretch; min-width: 0; border: 1px solid var(--line); background: rgba(6, 7, 10, 0.62); transition: border-color 0.12s, background 0.12s; }
+.st-result:hover, .st-result:focus-within, .st-result.active { border-color: var(--gilt-hi); background: rgba(200, 169, 106, 0.07); }
+.st-result.active { box-shadow: inset 3px 0 0 var(--gilt-hi); }
+.st-result.stale { opacity: 0.66; }
+.st-res-main { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 7px 10px 7px 7px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.st-res-main:focus-visible { outline: 1px solid var(--gilt-hi); outline-offset: -2px; }
+.st-res-pic { position: relative; flex: none; width: 50px; height: 50px; border: 1px solid rgba(200, 169, 106, 0.3); background: radial-gradient(90% 90% at 50% 35%, rgba(46, 52, 70, 0.55), rgba(10, 11, 15, 0.92)); }
+/* A small picture of a long dark thing (a staff, a spear) is lifted a little so it reads at this size. */
+.st-res-pic .st-art { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; filter: brightness(1.35) contrast(1.05); }
+.st-res-pic i { position: absolute; right: 2px; bottom: 1px; font: 500 0.62rem/1 var(--mono); font-style: normal; color: var(--gilt-hi); text-shadow: 0 0 3px #000, 0 0 3px #000; }
+#stash .st-res-pic.r-Magic { border-color: rgba(136, 136, 255, 0.5); } #stash .st-res-pic.r-Rare { border-color: rgba(255, 255, 119, 0.45); } #stash .st-res-pic.r-Unique { border-color: rgba(175, 96, 37, 0.8); }
+.st-res-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.st-res-text b { font-weight: 600; font-size: 0.98rem; line-height: 1.2; overflow-wrap: anywhere; }
+.st-res-text small { color: var(--dim); font-size: 0.8rem; line-height: 1.25; }
+.st-res-line { color: var(--sapphire); font-size: 0.86rem; line-height: 1.25; }
+.st-found mark { padding: 0 1px; border-radius: 1px; background: rgba(243, 227, 179, 0.2); color: var(--gilt-hi); box-shadow: 0 1px 0 var(--gilt); }
+.st-res-lv { flex: none; align-self: start; padding-top: 2px; color: var(--dim); font: 500 0.66rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.st-res-where { flex: none; display: flex; align-items: center; width: 128px; max-width: 34%; padding: 0 10px; border: 0; border-left: 1px solid var(--line); background: rgba(0, 0, 0, 0.3); color: var(--ash); font: 500 0.68rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; text-align: left; cursor: pointer; }
+.st-res-where:not(.none):hover, .st-res-where:not(.none):focus-visible { color: var(--gilt-hi); background: rgba(200, 169, 106, 0.14); outline: none; }
+.st-res-where.none { cursor: default; color: var(--dim); }
+.st-none { margin: 6px 0 2px; color: var(--ash); font-size: 1rem; }
+.st-game { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.st-game code { padding: 5px 9px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.45); color: var(--parch); font: 400 0.84rem/1.3 var(--mono); overflow-wrap: anywhere; }
+.st-game .st-fine { flex: 1 1 100%; margin: 0; }
+.st-found.fresh .st-result { animation: st-rise 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--i) * 9ms); }
+/* A row settles from just above its place: one that starts below it makes the list scroll for a moment, and its scroll bar flashes. */
+@keyframes st-rise { from { opacity: 0.35; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+
+/* In the tabs: what was found stays lit, the rest dims; the item the player asked to see is ringed. */
+.st-board.finding .st-tile { transition: opacity 0.16s, filter 0.16s; }
+.st-board.finding .st-tile:not(.hit) { opacity: 0.2; filter: saturate(0.4); }
+/* A found item is at full strength whatever else is known of it: one that may have moved is drawn at 62%, and
+   found at that strength its border was duller than its neighbours', so a tab that said 7 looked as if it held 6. */
+.st-board.finding .st-tile.hit { opacity: 1; filter: none; border-color: var(--gilt-hi); box-shadow: 0 0 0 1px rgba(243, 227, 179, 0.55), 0 0 14px rgba(243, 227, 179, 0.45); z-index: 1; }
+.st-board .shown { z-index: 3; animation: st-ring 1.1s ease-out 2; box-shadow: 0 0 0 2px var(--sapphire), 0 0 18px rgba(93, 178, 255, 0.7) !important; opacity: 1 !important; filter: none !important; }
+.st-board .st-open.shown { box-shadow: none !important; color: var(--sapphire); animation: none; }
+@keyframes st-ring { 0% { box-shadow: 0 0 0 2px var(--sapphire), 0 0 0 0 rgba(93, 178, 255, 0.7); } 100% { box-shadow: 0 0 0 2px var(--sapphire), 0 0 0 14px rgba(93, 178, 255, 0); } }
+/* The same in the names under a tab. */
+.st-board.finding .st-open { transition: opacity 0.16s; }
+.st-board.finding .st-open:not(.hit) { opacity: 0.28; }
+.st-board.finding .st-open.hit { text-decoration-color: var(--gilt-hi); text-shadow: 0 0 10px rgba(243, 227, 179, 0.55); }
+.st-tabbtn.none { opacity: 0.45; }
+.st-tabhits { display: inline-block; margin-left: 8px; padding: 2px 6px 1px; background: var(--gilt-hi); color: #0b0c10; font: 600 0.68rem/1 var(--mono); letter-spacing: 0; }
+
+/* The list of types: a panel on a wide screen, a sheet from the bottom on a phone. */
+.st-types { width: min(980px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--line-2); background: rgba(8, 9, 12, 0.97); color: var(--parch); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8); overflow: auto; }
+.st-types::backdrop { background: rgba(2, 3, 5, 0.72); backdrop-filter: blur(3px); }
+.st-types[open] { animation: st-rise 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.st-types-body { padding: 0 20px 20px; }
+.st-types-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -20px 14px; padding: 12px 20px 11px; border-bottom: 1px solid var(--line-2); background: rgba(8, 9, 12, 0.98); }
+/* The groups sit close enough that the whole sheet shows on a small screen without scrolling. */
+.st-types h4 { margin: 12px 0 6px; font: 500 0.72rem/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gilt); }
+.st-typelist { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.st-typebtn { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px 0 14px; border: 1px solid var(--line); background: rgba(14, 16, 22, 0.8); color: var(--parch); font: 400 0.98rem/1.2 var(--body, inherit); text-align: left; cursor: pointer; }
+.st-typebtn span { flex: none; color: var(--dim); font: 500 0.78rem/1 var(--mono); }
+.st-typebtn:hover, .st-typebtn:focus-visible { border-color: var(--gilt-hi); outline: none; }
+.st-typebtn.on { border-color: var(--gilt-hi); color: var(--gilt-hi); background: rgba(200, 169, 106, 0.14); }
+.st-typebtn.on span { color: var(--gilt-hi); }
+.st-typebtn.all { width: 100%; }
+@media (max-width: 760px) {
+  .st-finder { gap: 6px; }
+  .st-find-box { height: 46px; padding: 0 8px 0 11px; gap: 8px; }
+  .st-find-box input { font-size: 1rem; }
+  .st-key { display: none; }
+  .st-type-btn { height: 46px; padding: 0 10px 0 12px; gap: 6px; max-width: 42%; font-size: 0.7rem; letter-spacing: 0.08em; }
+  .st-found { padding: 12px 10px; }
+  .st-results { grid-template-columns: minmax(0, 1fr); max-height: 62vh; }
+  .st-result { flex-direction: column; }
+  .st-res-where { width: auto; max-width: none; padding: 7px 10px 6px; border-left: 0; border-top: 1px solid var(--line); }
+  .st-types { width: 100vw; max-width: 100vw; max-height: 78dvh; margin: auto 0 0; border-width: 1px 0 0; }
+  .st-types[open] { animation-name: st-sheet; }
+  .st-types-body { padding: 0 14px calc(18px + env(safe-area-inset-bottom)); }
+  .st-types-bar { margin: 0 -14px 12px; padding: 12px 14px 11px; }
+  .st-typelist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-typebtn { min-height: 48px; }
+}
+@keyframes st-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .st-found.fresh .st-result, .st-types[open], .st-board .shown { animation: none; } }
+
+/* The order by one stat: the page's own menu, in the same fittings as the other order buttons. */
+.st-statmenu { position: relative; }
+.st-statmenu summary { display: flex; align-items: center; gap: 6px; list-style: none; }
+.st-statmenu summary::-webkit-details-marker { display: none; }
+.st-statmenu summary svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.st-statlist { position: absolute; right: 0; top: calc(100% + 4px); z-index: 6; display: grid; min-width: 260px; max-width: min(340px, 86vw); padding: 4px; border: 1px solid var(--line-2); background: rgba(8, 9, 12, 0.98); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75); }
+.st-statlist button { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 36px; padding: 0 10px; border: 0; background: none; color: var(--parch); font: 400 0.92rem/1.2 var(--body); text-align: left; cursor: pointer; }
+.st-statlist button span { color: var(--dim); font: 500 0.74rem/1 var(--mono); }
+.st-statlist button:hover, .st-statlist button:focus-visible, .st-statlist button.on { background: rgba(200, 169, 106, 0.14); color: var(--gilt-hi); outline: none; }
+/* The place of a found item is a button: it says so. */
+.st-res-where { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+/* A place's parts may wrap in this narrow column (a tab's name can be three words); a dot left at a line's end is hidden by the page. */
+.st-res-where .dots .ic-part { white-space: normal; } .st-res-where .dots i { font-style: normal; }
+.st-res-where b { display: inline-flex; align-items: center; gap: 2px; font-weight: 500; color: var(--gilt); letter-spacing: 0.1em; }
+.st-res-where b svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.st-res-where:not(.none):hover b, .st-res-where:not(.none):focus-visible b { color: var(--gilt-hi); }
+@media (max-width: 760px) { .st-res-where { flex-direction: row; align-items: center; justify-content: space-between; } .st-statlist { right: auto; left: 0; } }

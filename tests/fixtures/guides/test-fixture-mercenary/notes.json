@@ -1,0 +1,208 @@
+{
+ "about": "Rules the advice applies on top of build.json beside this file, made up for the tests. A currency rule's 'when' says which worn piece it fits (rarity, modifiersBelow, socketsBelow, base). A skill rule's 'replaces' holds from 'fromLevel' (or once the new skill is held) and ends with 'untilLevel'; an 'attributes' pick gives the guide's reason for an attribute and the skill the reason is for. Level ranges are held against the first level of the bracket in use.",
+ "skills": {
+  "Voltaic Grenade": {
+   "fromLevel": 31,
+   "untilLevel": 51,
+   "replaces": "Frost Wall",
+   "why": "Guide: at level 31 replace Frost Wall with Voltaic Grenade. It needs no Intelligence, and it is thrown from the crossbow."
+  },
+  "Rampage": {
+   "optional": true,
+   "purpose": "movement",
+   "purposeSource": "Guide: \"optional, but strong for getting around in the early game\".",
+   "why": "Guide: \"Rampage is optional, but strong for getting around in the early game.\" It can be skipped: nothing else in the build needs it."
+  },
+  "Scavenged Plating": {
+   "doNotInvest": true,
+   "why": "Guide: do not upgrade Scavenged Plating, it is dropped at the level 52 swap."
+  },
+  "Frost Wall": {
+   "keepLevelled": "Guide: keep Frost Wall levelled in Act 2. Take Intelligence on attribute nodes when its requirement cannot be met."
+  }
+ },
+ "attributes": {
+  "general": {
+   "quote": "whatever is short at the time",
+   "where": "the guide's passive tree notes for levels 1 to 51"
+  },
+  "picks": [
+   {
+    "attribute": "int",
+    "untilLevel": 51,
+    "forSkill": "Frost Wall",
+    "why": "Guide: \"Intelligence while Frost Wall is in use.\""
+   },
+   {
+    "attribute": "int",
+    "fromLevel": 52,
+    "forSkill": "Comet",
+    "why": "Guide: \"Intelligence for Comet.\""
+   }
+  ]
+ },
+ "thirdSocket": {
+  "skill": "Siege Ballista",
+  "why": "Guide: the first Lesser Jeweller's Orb goes on Siege Ballista, for Aftershock I."
+ },
+ "flaskLevels": [
+  10,
+  16,
+  23,
+  30,
+  40,
+  50,
+  60
+ ],
+ "flaskWhy": "Guide: buy the next life and mana flask from the vendor at levels 10, 16, 23, 30, 40, 50 and 60.",
+ "boots": "Guide: \"never wear boots without movement speed on them.\"",
+ "weapon": [
+  {
+   "fromLevel": 16,
+   "toLevel": 32,
+   "base": "Varnished Crossbow",
+   "why": "Guide: at 16 invest in a Varnished Crossbow. Highest physical damage wins; attack speed does not matter."
+  },
+  {
+   "fromLevel": 33,
+   "toLevel": 51,
+   "base": "Bombard Crossbow",
+   "why": "Guide: at 33 move to a Bombard Crossbow and keep it until 52. Spend Regal, Exalted and Artificer's Orbs and Whetstones on it."
+  }
+ ],
+ "milestones": [
+  {
+   "level": 31,
+   "title": "Swap Frost Wall for Voltaic Grenade",
+   "detail": "Cut Voltaic Grenade, move Cold Exposure onto it, and drop Frost Wall."
+  },
+  {
+   "level": 33,
+   "title": "Buy or find a Bombard Crossbow",
+   "detail": "It is the weapon until level 52, so pick one with a high physical damage roll before spending currency on it."
+  },
+  {
+   "level": 36,
+   "title": "Start checking vendors for cold staves",
+   "art": "Gelid Staff",
+   "detail": "From 36, look at the vendor every few levels and pick up staves: the swap at 52 needs one with + to Level of all Cold Spell Skills."
+  },
+  {
+   "level": 52,
+   "title": "The Comet swap",
+   "detail": "Needs: one level 13 uncut skill gem for Comet and a staff with + to Level of all Cold Spell Skills. There is no rush."
+  }
+ ],
+ "swapRules": [
+  "Guide: Comet goes on weapon set 1, Voltaic Grenade on weapon set 2.",
+  "Guide: always wear a Thawing Charm after the swap."
+ ],
+ "currency": {
+  "Gemcutter's Prism": {
+   "action": "save",
+   "why": "Guide: save every one for Comet at the level 52 swap."
+  },
+  "Greater Jeweller's Orb": {
+   "action": "save",
+   "why": "Guide: save the first for Comet at 52."
+  },
+  "Lesser Jeweller's Orb": {
+   "action": "use",
+   "why": "Guide: the first goes on Siege Ballista. Keep one for Voltaic Grenade at the swap."
+  },
+  "Exalted Orb": {
+   "action": "use on weapon",
+   "when": {
+    "rarity": "Rare",
+    "modifiersBelow": 6
+   },
+   "why": "Guide: two go on the crossbow once it is invested in (Varnished at 16, Bombard at 33)."
+  },
+  "Artificer's Orb": {
+   "action": "use on weapon",
+   "when": {
+    "socketsBelow": 2
+   },
+   "why": "Guide: two on the crossbow, for two rune sockets."
+  },
+  "Regal Orb": {
+   "action": "use on weapon",
+   "when": {
+    "rarity": "Magic"
+   },
+   "why": "Guide: turn a good magic crossbow into a rare when investing in it."
+  },
+  "Orb of Alchemy": {
+   "action": "use on weapon",
+   "when": {
+    "rarity": [
+     "Normal",
+     "Magic"
+    ]
+   },
+   "why": "Guide: an alternative to a Regal Orb for making the crossbow rare."
+  },
+  "Blacksmith's Whetstone": {
+   "action": "use on weapon",
+   "when": {
+    "base": "Bombard Crossbow"
+   },
+   "why": "Guide: use them on the Bombard Crossbow."
+  },
+  "Orb of Transmutation": {
+   "action": "use it",
+   "source": "Check",
+   "why": "It turns a plain white item into a magic one with one modifier. Use it on any worn white item, then an Orb of Augmentation for a second modifier."
+  },
+  "Orb of Augmentation": {
+   "action": "use it",
+   "source": "Check",
+   "why": "It adds a second modifier to a magic item that has only one. Use it on any worn magic item that shows a single modifier."
+  }
+ },
+ "jewels": "Guide: after the swap, \"take every jewel with cold damage.\"",
+ "notForThisBuild": [
+  "One Hand Maces",
+  "Two Hand Maces",
+  "Quarterstaves",
+  "Spears",
+  "Bows",
+  "Quivers",
+  "Shields",
+  "Bucklers",
+  "Sceptres",
+  "Foci",
+  "Wands"
+ ],
+ "notForThisBuildWhy": "Guide: its vendor search leaves these item classes out.",
+ "supportUpgrade": "Guide: replace level 1 supports with their level 2 versions as soon as the uncut support gem is in hand.",
+ "ascendancyOrder": "Guide order: Integrated Efficiency, Thaumaturgical Infusion, Gem Studded, Implanted Gems.",
+ "offGuidePassives": "No need to undo anything: refunding costs gold, and the level 52 respec rebuilds the tree anyway.",
+ "lifeNote": "Guide: \"in the campaign, plain gear with life and resistances is enough; resistances matter more.\"",
+ "uncutGems": "Guide: the level 52 swap needs spare uncut support gems and uncut skill gems, so spares are worth keeping.",
+ "weaponJudge": {
+  "uses": [
+   "Crossbows"
+  ],
+  "wrongType": "The build uses a crossbow until level 52, then a staff with a crossbow in weapon set 2.",
+  "compare": "Guide: take the highest physical damage crossbow; attack speed does not matter. Runes and sockets on the current one do not move over.",
+  "later": {
+   "itemClass": "Staves",
+   "mod": "to Level of all Cold Spell Skills",
+   "keep": "keep for the level 52 swap",
+   "otherwise": "only useful with + to Level of all Cold Spell Skills",
+   "baseWithout": "the right staff for the level 52 swap, but it has no + to Level of all Cold Spell Skills yet, which the guide says the swap needs",
+   "why": "Guide: the swap wants the highest + level cold staff to be found, then spell damage or cold damage."
+  }
+ },
+ "compareNote": "This compares only what the guide ranks in the campaign: maximum Life, resistances, movement speed and added damage to attacks{bracket}.",
+ "patchWords": [
+  "Mercenary",
+  "Gemling",
+  "Crossbow",
+  "Crossbows",
+  "Comet",
+  "Freeze",
+  "Exposure"
+ ]
+}

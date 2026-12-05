@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>Exile's Ledger</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/stash.css">
+<link rel="stylesheet" href="/armoury.css">
+<link rel="stylesheet" href="/bosses.css">
+<link rel="stylesheet" href="/itemcard.css">
+<link rel="stylesheet" href="/fold.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<header class="hud" id="hud">
+  <div class="hud-who">
+    <img class="hud-sigil" id="hudSigil" alt="" hidden>
+    <div>
+      <div class="hud-name-row"><div class="hud-name" id="hudName">Exile's Ledger</div><span class="test-pill" id="testPill" hidden>Test copy</span></div>
+      <div class="hud-sub" id="hudSub"></div>
+    </div>
+  </div>
+  <div class="hud-live" id="hudLive" aria-live="polite"></div>
+  <a class="hud-up" id="hudUp" href="#gear" hidden></a>
+  <div class="hud-tools">
+    <div class="switcher" id="switcher" hidden>
+      <button class="ghost" id="switchBtn" type="button" aria-haspopup="listbox" aria-expanded="false">Characters</button>
+      <ul class="switch-list" id="switchList" role="listbox" hidden></ul>
+    </div>
+    <span class="sync-note" id="syncNote"></span>
+  </div>
+</header>
+
+<div class="test-banner" id="testBanner" hidden></div>
+<main id="main">
+  <section class="stage" id="stage" aria-labelledby="stageName">
+    <div class="stage-art" id="stageArt" aria-hidden="true">
+      <div class="halo"></div>
+      <svg class="runes" viewBox="0 0 400 400"><defs><path id="runePath" d="M200,200 m-178,0 a178,178 0 1,1 356,0 a178,178 0 1,1 -356,0"/></defs>
+        <circle cx="200" cy="200" r="192" class="rune-line"/><circle cx="200" cy="200" r="164" class="rune-line thin"/>
+        <g class="rune-ticks" id="runeTicks"></g></svg>
+      <div class="portrait" id="portrait"></div>
+    </div>
+    <div class="stage-copy">
+      <p class="eyebrow" id="stageEyebrow"></p>
+      <h1 class="foil" id="stageName">Exile's Ledger</h1>
+      <div class="stage-stats" id="stageStats"></div>
+      <div class="frame next-card" id="nextCard">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <p class="label" id="nextLabel">Do this next</p>
+        <div id="nextBody"><p class="empty">Waiting for the first character sync.</p></div>
+      </div>
+    </div>
+    <ol class="steps" id="steps" aria-label="The steps after that"></ol>
+  </section>
+
+  <section class="panel reveal" id="gear" aria-labelledby="gearLabel">
+    <header class="plate"><h2 id="gearLabel">Armoury</h2></header>
+    <div class="ar-summary" id="upSummary"></div>
+    <div class="totals" id="totals"></div>
+    <div class="armoury">
+      <div class="ar-left">
+        <div class="doll" id="doll"></div>
+        <ul class="ar-key" aria-label="What the marks on a slot mean">
+          <li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l7 8h-4.4v8H9.4v-8H5z"/></svg>better in every way</li>
+          <li class="trade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l-4 4 4 4V9h9V7H7zM17 12v3H8v2h9v3l4-4z"/></svg>a trade-off</li>
+          <li class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v9h-2zM11 16.5h2v2.5h-2z"/></svg>cannot wear yet</li>
+          <li class="gem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 6-7 12L5 9z"/></svg>can be improved</li>
+        </ul>
+      </div>
+      <div class="duel" id="duel" aria-live="polite"></div>
+    </div>
+    <div id="upGems"></div>
+  </section>
+
+  <section class="panel reveal" id="bosses" aria-labelledby="bossLabel">
+    <header class="plate"><h2 id="bossLabel">Bosses</h2><p id="bossNote"></p></header>
+    <div id="bossBody"><p class="empty">Waiting for the companion.</p></div>
+  </section>
+
+  <section class="panel reveal" id="belt" aria-labelledby="beltLabel">
+    <header class="plate"><h2 id="beltLabel">Skills and supports</h2><p id="beltNote"></p></header>
+    <div class="skills" id="skills"></div>
+    <p class="key"><span class="k k-have"></span>in place <span class="k k-want"></span>the guide wants this here <span class="k k-extra"></span>yours, not in the guide</p>
+  </section>
+
+  <section class="panel reveal" id="passives" aria-labelledby="passLabel">
+    <header class="plate"><h2 id="passLabel">Passive tree</h2><p id="passNote"></p></header>
+    <div class="tree-cols">
+      <div>
+        <div class="tree-wrap" id="treeWrap">
+          <canvas id="treeBase"></canvas>
+          <canvas id="treeFx" role="img" aria-label="The passive tree beside the guide's. Drag to move, scroll to zoom."></canvas>
+          <div class="tree-tools"><span class="tree-btns"><button class="ghost small" id="treeOut" type="button" aria-label="Zoom out">&minus;</button><button class="ghost small" id="treeIn" type="button" aria-label="Zoom in">+</button><button class="ghost small" id="treeHome" type="button">Centre on my tree</button></span><span>Drag to move</span></div>
+        </div>
+        <p class="key" id="treeKey"><span class="k k-have"></span>taken <span class="k k-next"></span>take next <span class="k k-guide"></span>later in the guide</p>
+      </div>
+      <ol class="path" id="pathList"></ol>
+    </div>
+  </section>
+
+  <section class="panel reveal" id="stash" aria-labelledby="stashLabel">
+    <header class="plate"><h2 id="stashLabel">Stash</h2></header>
+    <div id="stashBody"><p class="empty">Waiting for the companion.</p></div>
+  </section>
+
+  <div class="cols even">
+    <section class="panel reveal" id="items" aria-labelledby="itemsLabel">
+      <header class="plate"><h2 id="itemsLabel">Items you copied</h2><p>Hover an item in game and press Ctrl+C</p></header>
+      <div class="item-list" id="itemList"></div>
+    </section>
+
+    <section class="panel reveal" id="ask" aria-labelledby="askLabel">
+      <header class="plate"><h2 id="askLabel">Ask about your build</h2></header>
+      <form class="ask-form" id="askForm">
+        <label class="sr" for="askBox">Your question</label>
+        <textarea id="askBox" rows="2" placeholder="Ask anything about your character, your gear or the guide"></textarea>
+        <div class="ask-row">
+          <span class="ask-about" id="askAbout" hidden></span>
+          <button class="gold-btn" type="submit" id="askBtn">Ask</button>
+        </div>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="answers" id="answers"></div>
+    </section>
+  </div>
+
+  <section class="panel reveal" id="road" aria-labelledby="roadLabel">
+    <header class="plate"><h2 id="roadLabel">The road ahead</h2><p id="roadNote"></p></header>
+    <div class="road" id="roadTrack"></div>
+  </section>
+
+  <div class="cols even">
+    <section class="panel reveal" id="log" aria-labelledby="logLabel">
+      <header class="plate"><h2 id="logLabel">This session</h2><p id="logNote"></p></header>
+      <ul class="events" id="events"></ul>
+    </section>
+    <section class="panel reveal" id="patch" aria-labelledby="patchLabel">
+      <header class="plate"><h2 id="patchLabel">Patch notes for your build</h2><p id="patchNote"></p></header>
+      <div id="patchList"></div>
+    </section>
+  </div>
+
+  <section class="panel reveal" id="guide" aria-labelledby="guideLabel">
+    <header class="plate"><h2 id="guideLabel">The guide, level by level</h2><p id="guideNote"></p></header>
+    <div class="chooser" id="guideChooser"></div>
+    <div class="tabs" id="guideTabs" role="tablist"></div>
+    <div class="guide-body" id="guideBody"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div id="sources"></div>
+  <p>This product isn't affiliated with or endorsed by Grinding Gear Games in any way. The game art on this page is Grinding Gear Games' and is built on your own computer; none of it ships with this project.</p>
+</footer>
+
+<div class="tooltip" id="tip" hidden></div>
+<div class="herald" id="herald" role="status" aria-live="polite" hidden></div>
+<div class="look-dock" id="lookDock" role="status" aria-live="polite" hidden></div>
+<div class="flourish" id="flourish" hidden></div>
+<script src="/ask.js" type="module"></script>
+<script src="/stash.js" type="module"></script>
+<script src="/armoury.js" type="module"></script>
+<script src="/bosses.js" type="module"></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

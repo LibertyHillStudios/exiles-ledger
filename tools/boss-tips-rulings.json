@@ -1,0 +1,4 @@
+{
+ "about": "The ruling on each researched boss step: keep, trimmedTo or remove, and why. tools/import-boss-tips.mjs reads it and says which steps still need one.",
+ "rulings": []
+}

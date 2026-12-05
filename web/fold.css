@@ -1,0 +1,225 @@
+/* Folding phones (iPhone Duo, Galaxy Z Fold and the like), and anything else of their sizes.
+ *
+ * Nothing here asks which device it is on. The page is laid out by the room it has:
+ *
+ *   up to 640 wide       the phone layout the page already had (a closed folding phone's cover
+ *                        screen is 344 to 385 wide)
+ *   641 to 1080 wide     two even halves with a gutter down the middle (an opened folding phone's
+ *                        inner screen is 669 to 951 wide; a small tablet lands here too)
+ *   over 1080            the desktop layout, which nothing in this file changes
+ *   up to 480 high       a short screen (the cover screen turned sideways is 368 to 406 high):
+ *                        the top bar is one row
+ *
+ * Where the browser says where the fold is (the viewport segments), the gutter is as wide as the
+ * fold plus room either side. Where it does not (Safari on iPhone Duo, by default), the gutter in
+ * the middle is the whole answer. Where it says the phone is half folded, nothing lies across the
+ * fold at all.
+ */
+
+:root { --fold-w: 0px; --gutter: 26px; }
+@media (horizontal-viewport-segments: 2) {
+  :root { --fold-w: calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px)); --gutter: max(26px, calc(var(--fold-w) + 24px)); }
+}
+
+/* ---- a thumb can hit it: any screen worked by touch, up to the desktop layout ------------------- */
+@media (max-width: 1080px) and (pointer: coarse) {
+  .st-tabbtn { padding-top: 13px; padding-bottom: 12px; }
+  .st-more > summary, .bt-act > summary, .bt-more > summary { padding-top: 8px; padding-bottom: 8px; }
+  .st-kept .link, .item .link { padding: 8px 0; }
+  .tree-tools button { min-width: 40px; min-height: 40px; }
+}
+
+/* ---- a short screen: the cover screen turned sideways ------------------------------------------- */
+@media (max-height: 480px) and (max-width: 1080px) {
+  .hud { flex-wrap: nowrap; align-items: center; gap: 12px; padding-top: 5px; padding-bottom: 5px; }
+  .hud-sigil { height: 30px; }
+  .hud-name { font-size: 1.02rem; }
+  .hud-sub, .hud-live { display: none; }
+  .hud-up { order: 0; }
+  .hud-tools { flex: 0 1 auto; margin-left: 0; }
+  /* The character's painting beside the name, sized to the screen's height and not its width. */
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'art copy' 'steps steps'; column-gap: var(--gutter); align-items: start; padding-top: 8px; }
+  .stage-art { width: min(100%, calc(100svh - var(--hud-h, 48px) - 24px)); }
+  .stage-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* The tree fits the screen it is on. */
+  .tree-wrap { aspect-ratio: auto; height: calc(100svh - var(--hud-h, 48px) - 20px); }
+  .st-item, .st-types { max-height: calc(100dvh - 12px); }
+}
+
+/* ---- the opened inner screen: two even halves --------------------------------------------------- */
+@media (min-width: 641px) and (max-width: 1080px) {
+  /* The top bar: who it is on the left of the middle, the way around the page on the right. */
+  .hud { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: 4px; align-items: center; }
+  .hud-who { grid-column: 1; grid-row: 1; min-width: 0; }
+  .hud-live { grid-column: 1; grid-row: 2; min-width: 0; padding-left: 2px; }
+  .hud-up { grid-column: 2; grid-row: 1; justify-self: start; }
+  .hud-tools { grid-column: 2; grid-row: 2; justify-self: start; margin-left: 0; }
+
+  /* The top of the page: the painting beside the name and the next step, the steps in two columns. */
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'art copy' 'steps steps'; column-gap: var(--gutter); align-items: center; }
+  .stage-art { width: min(100%, 420px); }
+  .stage-stats { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); }
+  .next-card { padding: 18px 18px 20px; }
+  .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .steps .step details p { margin-left: 2px; }
+
+  /* Two panels side by side stay side by side; a heading plate in half the screen is the narrow phone's. */
+  .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .cols > .panel:not(:only-child) { padding-left: 14px; padding-right: 14px; }
+  .cols > .panel:not(:only-child) .plate h2 { font-size: 0.8rem; letter-spacing: 0.03em; padding: 0 2px; }
+  .cols > .panel:not(:only-child) .plate h2::before, .cols > .panel:not(:only-child) .plate h2::after { width: 30px; }
+  .cols textarea { min-height: 104px; }
+  .next-card .label { letter-spacing: 0.14em; }
+
+  /* The Armoury: the doll in the left half, and it stays in view while the chosen slot's swap is read on the right. */
+  .ar-chips { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); width: 100%; }
+  .ar-chips > :first-child { justify-self: end; }
+  .ar-chips > :last-child:not(:first-child) { justify-self: start; }
+  .ar-all { justify-items: stretch; }
+  .ar-all > .label { text-align: center; }
+  .ar-all > ul:not(.ar-cautions) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); justify-items: center; }
+  .totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) calc(var(--gutter) - 20px) repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .totals .total { min-width: 0; margin: 0; }
+  .totals .total:nth-child(4n + 1) { grid-column: 1; }
+  .totals .total:nth-child(4n + 2) { grid-column: 2; }
+  .totals .total:nth-child(4n + 3) { grid-column: 4; }
+  .totals .total:nth-child(4n + 4) { grid-column: 5; }
+  .armoury, #gear .armoury { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); justify-items: stretch; align-items: start; }
+  .ar-left { position: sticky; top: calc(var(--hud-h, 64px) + 12px); }
+  .doll { --cell: min(46px, calc((50vw - var(--gutter) / 2 - 18px - 22px - 24px - 42px) / 8)); gap: 6px; padding: 12px; }
+  .ar-method[open], #upGems .st-more[open] { columns: 2; column-gap: var(--gutter); }
+  .ar-all > .label { width: calc(50% - var(--gutter) / 2); }
+  /* The chosen slot's swap is read in half the screen: its rows are the phone's. */
+  .versus { grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); padding: 12px 8px; gap: 4px; }
+  .vs-arrow svg { width: 34px; } .vs-art { height: 92px; } .vs-art img { max-height: 92px; max-width: 100px; }
+  .vs-name { font-size: 0.9rem; }
+  .lg-row { grid-template-columns: minmax(0, 1fr) auto auto 6.5ch; padding: 8px 10px; gap: 2px 8px; }
+  .lg-from, .lg-to { white-space: nowrap; }
+  .lg-beam { grid-column: 1 / -1; grid-row: 2; }
+  .lg-to::before { content: '→ '; color: var(--dim); }
+  .lg-total { grid-row: 3; }
+  .ar-pair { grid-template-columns: minmax(0, 1fr); }
+  .ar-gems > ul { grid-template-columns: minmax(0, 1fr); }
+
+  /* Bosses, skills, the tree's list, the road and the guide: an even number of columns. */
+  /* The boss in front: its name in the left half, its steps flowing down the left half and then the right. */
+  .bt-lead > :not(.bt-lead-cols):not(.corner) { max-width: calc(50% - var(--gutter) / 2); }
+  .bt-lead-main { columns: 2; column-gap: var(--gutter); }
+  .bt-lead { padding: 18px 16px 16px; }
+  .bt-name { font-size: 2rem; }
+  .bt-steps > li, .bt-lead-main > p, .bt-lead-main > details { break-inside: avoid; }
+  .bt-steps > li { padding-left: 44px; }
+  .bt-row > details > summary { grid-template-columns: 22px minmax(0, 1fr); }
+  .bt-tags { grid-column: 2; justify-content: flex-start; }
+  .bt-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .bt-fine { max-width: calc(50% - var(--gutter) / 2); }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)) calc(var(--gutter) - 28px) repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .skills .skill { min-width: 0; }
+  .skills .skill:nth-child(4n + 1) { grid-column: 1; }
+  .skills .skill:nth-child(4n + 2) { grid-column: 2; }
+  .skills .skill:nth-child(4n + 3) { grid-column: 4; }
+  .skills .skill:nth-child(4n + 4) { grid-column: 5; }
+  .skill-name { font-size: 0.9rem; letter-spacing: 0.02em; hyphens: auto; overflow-wrap: break-word; }
+  .medal { width: 112px; height: 112px; } .medal .pic { width: 78px; height: 78px; }
+  #belt .key { display: block; max-width: calc(50% - var(--gutter) / 2); line-height: 1.9; }
+  #belt .key .k { display: inline-block; vertical-align: middle; margin: 0 6px 0 0; }
+  #belt .key .k:not(:first-child) { margin-left: 14px; }
+  .path { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .road { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: var(--gutter); }
+  .road .stop { grid-template-columns: 76px minmax(0, 1fr); column-gap: 12px; }
+  .road .stop .waypoint { transform: scale(0.7); transform-origin: left top; }
+  .road .stop::before, .road .stop.here::before, .road .stop.done::before { left: 37px; }
+  .road .stop:first-child::before { left: 37px; }
+  .guide-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .guide-body .wide { columns: 2; column-gap: var(--gutter); }
+  .guide-body .wide > * { break-inside: avoid; }
+  .tabs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .cols > .panel:only-child #patchList .none, .cols > .panel:only-child #patchList .status { max-width: calc(50% - var(--gutter) / 2); }
+  .item-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .cols > .panel:not(:only-child) .item-list { grid-template-columns: minmax(0, 1fr); }
+
+  /* The stash: the search on the left of the middle and the types on the right; two tabs to a row;
+     one chosen tab's picture beside what is said about it. */
+  .st-finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .st-type-btn { justify-self: start; }
+  .st-results { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .st-found header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .st-game { max-width: calc(50% - var(--gutter) / 2); }
+  .st-board > .st-fine, #stRest > .st-fine, .st-search { max-width: calc(50% - var(--gutter) / 2); }
+  .st-tabstrip { display: block; columns: 2; column-gap: var(--gutter); }
+  .st-tabstrip .st-tabbtn { display: inline-block; margin: 0 6px 6px 0; break-inside: avoid; }
+  .st-areas, .st-areas.one { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .st-areas.one .st-area { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); grid-auto-flow: row dense; align-items: start; align-content: start; }
+  .st-areas.one .st-area > * { grid-column: 2; }
+  .st-areas.one .st-area > .st-grid, .st-areas.one .st-area > .st-area-list { grid-column: 1; grid-row: 1 / span 12; }
+  /* The names beside the picture can run longer than it: the picture stays in view under the top bar. */
+  .st-areas.one .st-area > .st-grid { position: sticky; top: calc(var(--hud-h, 64px) + 12px); }
+  .st-alt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); grid-auto-flow: row dense; align-items: start; }
+  .st-alt > * { grid-column: 2; min-width: 0; }
+  .st-alt > .st-alt-map { grid-column: 1; grid-row: 1 / span 12; margin-top: 0; max-width: none; }
+  .st-kept ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .st-kept li { grid-template-columns: minmax(0, 1fr); }
+  .st-kept .st-word { grid-column: 1; }
+  .st-kept .st-kname, .st-kept .st-reason, .st-kept .st-src { grid-column: 1 / -1; grid-row: auto; }
+  .st-picks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .st-stacks[open] ul { columns: 2; column-gap: var(--gutter); }
+
+  /* An item's panel: the game's tooltip in the left half, what the page says about it in the right. */
+  .st-item { width: min(960px, calc(100vw - 24px)); }
+  .st-item-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); padding-left: 16px; padding-right: 16px; }
+  .st-item-bar { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .st-item-bar .st-close { justify-self: end; }
+  .st-item-facts.wide { columns: 2; column-gap: var(--gutter); display: block; }
+  .st-item-facts.wide > section { break-inside: avoid; margin-bottom: 14px; }
+  .st-item footer { justify-content: flex-end; }
+  .st-types-body { columns: 2; column-gap: var(--gutter); }
+  .st-types-bar { column-span: all; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .st-types-bar > :last-child { justify-self: end; }
+  .st-types-body > * { break-inside: avoid; }
+}
+
+/* A wider-than-tall inner screen (opened and turned): the tree in the left half at the screen's
+   height, its list beside it. Taller than wide, the tree keeps the whole width: it is a map. */
+@media (min-width: 641px) and (max-width: 1080px) and (orientation: landscape) {
+  .tree-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .tree-cols > :first-child { position: sticky; top: calc(var(--hud-h, 64px) + 10px); }
+  .tree-wrap { aspect-ratio: auto; height: min(calc(100svh - var(--hud-h, 64px) - 56px), 50vw); }
+  .path { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- half folded, held like a book: nothing lies across the fold -------------------------------- */
+@media (horizontal-viewport-segments: 2) and (device-posture: folded) {
+  /* A heading and its note sit in the left half. */
+  .panel > .plate { margin-right: calc(50% + var(--gutter) / 2); }
+  .ar-all > .label, .st-alt > .label { justify-self: start; }
+  #treeKey { display: block; text-align: left; line-height: 1.9; }
+  #treeKey .k { display: inline-block; vertical-align: middle; margin: 0 6px 0 0; }
+  #treeKey .k:not(:first-child) { margin-left: 14px; }
+  .tree-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+  .tree-cols > :first-child { position: sticky; top: calc(var(--hud-h, 64px) + 10px); }
+  .tree-wrap { aspect-ratio: 1 / 1.3; height: auto; max-height: calc(100svh - var(--hud-h, 64px) - 56px); }
+  .path { grid-template-columns: minmax(0, 1fr); }
+  .ar-summary, .ar-all { justify-items: stretch; }
+  .ar-all > .label { text-align: left; }
+  footer.foot, body > footer { columns: 2; column-gap: var(--gutter); text-align: left; }
+  /* A panel that opens takes the right half, with the page still to be seen on the left. */
+  .st-item, .st-types { margin-left: calc(50vw + var(--gutter) / 2); margin-right: 8px; width: auto; max-width: none; }
+  .st-item-body { grid-template-columns: minmax(0, 1fr); }
+  .st-item-bar { display: flex; }
+  .st-item-facts.wide, .st-types-body { columns: 1; }
+}
+
+/* ---- half folded, standing on a table: the page in the upper half, a panel in the lower --------- */
+@media (vertical-viewport-segments: 2) and (device-posture: folded) {
+  /* The lower half is a dark dock; the page scrolls in the upper half only. */
+  body::after { content: ''; position: fixed; z-index: 28; left: 0; right: 0; top: env(viewport-segment-bottom 0 0, 50vh); bottom: 0; background: var(--void); border-top: 1px solid var(--line-2); box-shadow: inset 0 18px 40px rgba(0, 0, 0, 0.6); }
+  html { scroll-padding-bottom: calc(100vh - env(viewport-segment-bottom 0 0, 50vh) + 10px); }
+  main { padding-bottom: calc(100vh - env(viewport-segment-bottom 0 0, 50vh) + 40px); }
+  /* The way around the page moves to the dock, under the fold, where a thumb is. */
+  .hud-up { grid-column: 1 / -1; grid-row: 1; position: fixed; z-index: 29; left: 12px; right: 12px; top: calc(env(viewport-segment-top 0 1, 50vh) + 12px); display: flex; gap: 8px; justify-self: stretch; justify-content: center; }
+  /* A panel that opens fills the lower half. */
+  .st-item, .st-types { position: fixed; margin: 0; left: 8px; right: 8px; width: auto; max-width: none; top: calc(env(viewport-segment-top 0 1, 50vh) + 8px); bottom: 8px; height: auto; max-height: none; }
+  .st-item::backdrop, .st-types::backdrop { background: none; backdrop-filter: none; }
+  .tree-wrap { aspect-ratio: auto; height: calc(env(viewport-segment-height 0 0, 50vh) - var(--hud-h, 64px) - 30px); }
+  .ar-left { position: static; }
+}

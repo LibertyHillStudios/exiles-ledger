@@ -1,0 +1,13 @@
+2026/11/20 19:02:11 5120340 a1b2c3d4 [INFO Client 204] : Ashfall has been slain.
+2026/11/20 19:02:17 5126002 b2c3d4e5 [DEBUG Client 204] Generating level 22 area "G2_13" with seed 1234567
+2026/11/20 19:02:18 5126090 c3d4e5f6 [INFO Client 204] [SCENE] Set Source [Trial of the Sekhemas]
+2026/11/20 19:06:40 5388000 d4e5f6a7 [INFO Client 212] Connected to example.login.pathofexile2.com in 9ms.
+2026/11/20 19:21:05 6253000 a1b2c3d4 [INFO Client 212] : Ashfall (Mercenary) is now level 25
+2026/11/20 19:21:40 6288000 a1b2c3d4 [INFO Client 212] #SomePlayer: selling things, whisper me
+2026/11/20 19:21:41 6289000 a1b2c3d4 [INFO Client 212] @From Friend: are you on tonight?
+2026/11/20 19:21:42 6290000 a1b2c3d4 [INFO Client 212] : You have received 2 Weapon Set Passive Skill Points.
+2026/11/20 19:21:43 6291000 a1b2c3d4 [INFO Client 212] : Ashfall has received +10% to [Resistances|Cold Resistance].
+2026/11/20 19:40:12 7400000 b2c3d4e5 [DEBUG Client 212] Generating level 32 area "G2_town" with seed 1
+2026/11/20 19:40:13 7401000 c3d4e5f6 [INFO Client 212] [SCENE] Set Source [The Ardura Caravan]
+2026/11/20 19:40:14 7402000 c3d4e5f6 [INFO Client 212] [SCENE] Set Source [(null)]
+2026/11/20 19:58:30 8498000 a1b2c3d4 [INFO Client 212] : AFK mode is now ON. Autoreply "This player is AFK."

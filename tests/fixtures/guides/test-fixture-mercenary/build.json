@@ -1,0 +1,2636 @@
+{
+ "source": {
+  "name": "TEST FIXTURE: made-up Mercenary guide (not real advice)",
+  "author": "test fixture",
+  "url": "https://example.invalid/test-fixture-mercenary",
+  "video": null,
+  "documentVersion": 0,
+  "updatedAt": "2026-12-02T00:00:00Z",
+  "importedAt": "2026-12-02T00:00:00Z",
+  "tags": [
+   "class: Mercenary",
+   "ascendancy: Gemling Legionnaire"
+  ],
+  "fixture": true
+ },
+ "overview": "A made-up guide used only by the tests and by the test server. It is not a real build and is never shown as advice: the companion loads a guide marked as a fixture in test mode only.",
+ "howItWorks": "Test fixture. It levels with ballistas, swaps one skill for another at level 31, and at level 52 swaps to a spell on a staff, so that every kind of rule a guide can carry is exercised.",
+ "brackets": [
+  {
+   "id": "0",
+   "title": "lvl 1-14",
+   "levels": {
+    "from": 1,
+    "to": 14
+   },
+   "summary": "Test fixture bracket: level with ballistas.\n\nVendor Regex:\n\"!Item\u00a0Class: (One\u00a0Hand\u00a0Maces|Bows|Wands)\" \"[2-4]\\d% to.*res|movem|^\\+\\d+ to max.*Life$\"",
+   "equipment": {
+    "slots": {
+     "weapon": {
+      "name": "Tense Crossbow",
+      "slug": "tense-crossbow",
+      "unique": false,
+      "itemClass": "crossbow",
+      "mods": [
+       "40% increased Physical Damage"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "helmet": {
+      "name": "Iron Crown",
+      "slug": "iron-crown",
+      "unique": false,
+      "itemClass": "helmet",
+      "mods": [
+       "+60 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "gloves": {
+      "name": "Suede Bracers",
+      "slug": "suede-bracers",
+      "unique": false,
+      "itemClass": "gloves",
+      "mods": [
+       "Adds 2 to 4 Physical Damage to Attacks"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "boots": {
+      "name": "Rough Greaves",
+      "slug": "rough-greaves",
+      "unique": false,
+      "itemClass": "boots",
+      "mods": [
+       "20% increased Movement Speed"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "belt": {
+      "name": "Rawhide Belt",
+      "slug": "rawhide-belt",
+      "unique": false,
+      "itemClass": "belt",
+      "mods": [
+       "+50 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "amulet": {
+      "name": "Crimson Amulet",
+      "slug": "crimson-amulet",
+      "unique": false,
+      "itemClass": "amulet",
+      "mods": [
+       "+20% to Fire Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringLeft": {
+      "name": "Iron Ring",
+      "slug": "iron-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Lightning Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringRight": {
+      "name": "Iron Ring",
+      "slug": "iron-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Cold Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm1": {
+      "name": "Thawing Charm",
+      "slug": "thawing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     }
+    },
+    "priority": [],
+    "weaponSet2Note": null,
+    "notes": "Test fixture: this gear is made up for the tests."
+   },
+   "skills": {
+    "requirements": {
+     "str": 15,
+     "dex": 20,
+     "int": 0
+    },
+    "gems": [
+     {
+      "skill": "Crossbow Shot",
+      "slug": "crossbow-shot",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation I"
+      ]
+     },
+     {
+      "skill": "Siege Ballista",
+      "slug": "siege-ballista",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation I",
+       "Armour Break I"
+      ]
+     },
+     {
+      "skill": "Artillery Ballista",
+      "slug": "artillery-ballista",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation I",
+       "Bleed I"
+      ]
+     },
+     {
+      "skill": "Mortar Cannon",
+      "slug": "mortar-cannon",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation I",
+       "Armour Break I"
+      ]
+     },
+     {
+      "skill": "Frost Wall",
+      "slug": "frost-wall",
+      "level": null,
+      "weaponSet": null,
+      "supports": []
+     },
+     {
+      "skill": "Scavenged Plating",
+      "slug": "scavenged-plating",
+      "level": null,
+      "weaponSet": null,
+      "supports": []
+     },
+     {
+      "skill": "Rampage",
+      "slug": "rampage",
+      "level": null,
+      "weaponSet": null,
+      "supports": []
+     }
+    ],
+    "priority": [],
+    "notes": "Test fixture: these skills and supports are made up for the tests. Rampage is optional, but strong for getting around in the early game."
+   },
+   "passives": {
+    "main": [
+     59779,
+     97,
+     14254,
+     13081,
+     44605,
+     38779,
+     44836,
+     52442,
+     34061,
+     56910,
+     29328,
+     43201,
+     43383,
+     42350,
+     61438,
+     28510,
+     45969,
+     25374,
+     16168,
+     54232,
+     7721
+    ],
+    "mainOrder": [
+     {
+      "id": 44836,
+      "name": "Feel no Pain",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43383,
+      "name": "Exposed Wounds",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 7721,
+      "name": "Relentless",
+      "type": "NOTABLE"
+     }
+    ],
+    "weaponSet1": [],
+    "weaponSet2": [],
+    "ascendancy": [
+     55536,
+     57819
+    ],
+    "ascendancyOrder": [
+     {
+      "id": 57819,
+      "name": "Integrated Efficiency",
+      "type": "ASCENDANCY_LARGE"
+     }
+    ],
+    "attributes": {
+     "42350": "int",
+     "61438": "str",
+     "28510": "int",
+     "45969": "str",
+     "25374": "int",
+     "16168": "str",
+     "54232": "int"
+    },
+    "jewels": [],
+    "notes": "Test fixture: attribute picks are whatever is short at the time; Intelligence while Frost Wall is in use."
+   }
+  },
+  {
+   "id": "1",
+   "title": "lvl 15-32",
+   "levels": {
+    "from": 15,
+    "to": 32
+   },
+   "summary": "Test fixture bracket: the ballistas get their second supports.\n\nVendor Regex:\n\"!Item\u00a0Class: (One\u00a0Hand\u00a0Maces|Bows|Wands)\" \"[2-4]\\d% to.*res|movem|^\\+\\d+ to max.*Life$\"",
+   "equipment": {
+    "slots": {
+     "weapon": {
+      "name": "Varnished Crossbow",
+      "slug": "varnished-crossbow",
+      "unique": false,
+      "itemClass": "crossbow",
+      "mods": [
+       "40% increased Physical Damage"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "helmet": {
+      "name": "Iron Crown",
+      "slug": "iron-crown",
+      "unique": false,
+      "itemClass": "helmet",
+      "mods": [
+       "+60 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "gloves": {
+      "name": "Suede Bracers",
+      "slug": "suede-bracers",
+      "unique": false,
+      "itemClass": "gloves",
+      "mods": [
+       "Adds 2 to 4 Physical Damage to Attacks"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "boots": {
+      "name": "Rough Greaves",
+      "slug": "rough-greaves",
+      "unique": false,
+      "itemClass": "boots",
+      "mods": [
+       "20% increased Movement Speed"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "belt": {
+      "name": "Rawhide Belt",
+      "slug": "rawhide-belt",
+      "unique": false,
+      "itemClass": "belt",
+      "mods": [
+       "+50 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "amulet": {
+      "name": "Crimson Amulet",
+      "slug": "crimson-amulet",
+      "unique": false,
+      "itemClass": "amulet",
+      "mods": [
+       "+20% to Fire Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringLeft": {
+      "name": "Iron Ring",
+      "slug": "iron-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Lightning Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringRight": {
+      "name": "Iron Ring",
+      "slug": "iron-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Cold Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm1": {
+      "name": "Thawing Charm",
+      "slug": "thawing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     }
+    },
+    "priority": [],
+    "weaponSet2Note": null,
+    "notes": "Test fixture: this gear is made up for the tests."
+   },
+   "skills": {
+    "requirements": {
+     "str": 20,
+     "dex": 20,
+     "int": 15
+    },
+    "gems": [
+     {
+      "skill": "Siege Ballista",
+      "slug": "siege-ballista",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation II",
+       "Armour Break II",
+       "Aftershock I"
+      ]
+     },
+     {
+      "skill": "Artillery Ballista",
+      "slug": "artillery-ballista",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation II",
+       "Bleed I"
+      ]
+     },
+     {
+      "skill": "Mortar Cannon",
+      "slug": "mortar-cannon",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation II",
+       "Armour Break II"
+      ]
+     },
+     {
+      "skill": "Frost Wall",
+      "slug": "frost-wall",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Cold Exposure"
+      ]
+     },
+     {
+      "skill": "Scavenged Plating",
+      "slug": "scavenged-plating",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Biting Frost I"
+      ]
+     },
+     {
+      "skill": "Rampage",
+      "slug": "rampage",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Blind I"
+      ]
+     },
+     {
+      "skill": "Voltaic Grenade",
+      "slug": "voltaic-grenade",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Cold Exposure"
+      ]
+     }
+    ],
+    "priority": [],
+    "notes": "Test fixture: these skills and supports are made up for the tests. Rampage is optional, but strong for getting around in the early game."
+   },
+   "passives": {
+    "main": [
+     59779,
+     97,
+     14254,
+     13081,
+     44605,
+     38779,
+     44836,
+     52442,
+     34061,
+     56910,
+     29328,
+     43201,
+     43383,
+     42350,
+     61438,
+     28510,
+     45969,
+     25374,
+     16168,
+     54232,
+     7721,
+     27726,
+     32416,
+     6529,
+     5710,
+     58528,
+     45363,
+     55478,
+     48006,
+     53443,
+     59767,
+     18742,
+     62732,
+     18629,
+     64327,
+     24880,
+     38501,
+     47796,
+     27108,
+     10247,
+     28370,
+     63526,
+     48635,
+     21755,
+     54127
+    ],
+    "mainOrder": [
+     {
+      "id": 44836,
+      "name": "Feel no Pain",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43383,
+      "name": "Exposed Wounds",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 7721,
+      "name": "Relentless",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 32416,
+      "name": "Sturdy Metal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 5710,
+      "name": "Brutal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 45363,
+      "name": "Smash",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 48006,
+      "name": "Devastation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 59767,
+      "name": "Reverberating Impact",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 62732,
+      "name": "Titan's Determination",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 64327,
+      "name": "Defender's Resolve",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 27108,
+      "name": "Mass Hysteria",
+      "type": "NOTABLE"
+     }
+    ],
+    "weaponSet1": [],
+    "weaponSet2": [],
+    "ascendancy": [
+     55536,
+     57819,
+     34882,
+     36728
+    ],
+    "ascendancyOrder": [
+     {
+      "id": 57819,
+      "name": "Integrated Efficiency",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 36728,
+      "name": "Thaumaturgical Infusion",
+      "type": "ASCENDANCY_LARGE"
+     }
+    ],
+    "attributes": {
+     "42350": "int",
+     "61438": "str",
+     "28510": "int",
+     "45969": "str",
+     "25374": "int",
+     "16168": "str",
+     "54232": "int",
+     "10247": "str",
+     "28370": "int",
+     "63526": "str",
+     "48635": "int",
+     "21755": "str"
+    },
+    "jewels": [],
+    "notes": "Test fixture: attribute picks are whatever is short at the time; Intelligence while Frost Wall is in use."
+   }
+  },
+  {
+   "id": "2",
+   "title": "lvl 33-51",
+   "levels": {
+    "from": 33,
+    "to": 51
+   },
+   "summary": "Test fixture bracket: Voltaic Grenade has taken the place of Frost Wall.\n\nVendor Regex:\n\"!Item\u00a0Class: (One\u00a0Hand\u00a0Maces|Bows|Wands)\" \"[2-4]\\d% to.*res|movem|^\\+\\d+ to max.*Life$\"",
+   "equipment": {
+    "slots": {
+     "weapon": {
+      "name": "Bombard Crossbow",
+      "slug": "bombard-crossbow",
+      "unique": false,
+      "itemClass": "crossbow",
+      "mods": [
+       "40% increased Physical Damage"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "helmet": {
+      "name": "Iron Crown",
+      "slug": "iron-crown",
+      "unique": false,
+      "itemClass": "helmet",
+      "mods": [
+       "+60 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "gloves": {
+      "name": "Suede Bracers",
+      "slug": "suede-bracers",
+      "unique": false,
+      "itemClass": "gloves",
+      "mods": [
+       "Adds 2 to 4 Physical Damage to Attacks"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "boots": {
+      "name": "Rough Greaves",
+      "slug": "rough-greaves",
+      "unique": false,
+      "itemClass": "boots",
+      "mods": [
+       "20% increased Movement Speed"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "belt": {
+      "name": "Rawhide Belt",
+      "slug": "rawhide-belt",
+      "unique": false,
+      "itemClass": "belt",
+      "mods": [
+       "+50 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "amulet": {
+      "name": "Crimson Amulet",
+      "slug": "crimson-amulet",
+      "unique": false,
+      "itemClass": "amulet",
+      "mods": [
+       "+20% to Fire Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringLeft": {
+      "name": "Topaz Ring",
+      "slug": "topaz-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Lightning Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringRight": {
+      "name": "Sapphire Ring",
+      "slug": "sapphire-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Cold Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm1": {
+      "name": "Thawing Charm",
+      "slug": "thawing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     }
+    },
+    "priority": [],
+    "weaponSet2Note": null,
+    "notes": "Test fixture: this gear is made up for the tests."
+   },
+   "skills": {
+    "requirements": {
+     "str": 20,
+     "dex": 20,
+     "int": 10
+    },
+    "gems": [
+     {
+      "skill": "Siege Ballista",
+      "slug": "siege-ballista",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation II",
+       "Armour Break II",
+       "Aftershock I"
+      ]
+     },
+     {
+      "skill": "Artillery Ballista",
+      "slug": "artillery-ballista",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation II",
+       "Bleed I"
+      ]
+     },
+     {
+      "skill": "Mortar Cannon",
+      "slug": "mortar-cannon",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Ammo Conservation II",
+       "Armour Break II"
+      ]
+     },
+     {
+      "skill": "Scavenged Plating",
+      "slug": "scavenged-plating",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Biting Frost I"
+      ]
+     },
+     {
+      "skill": "Rampage",
+      "slug": "rampage",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Blind I"
+      ]
+     },
+     {
+      "skill": "Voltaic Grenade",
+      "slug": "voltaic-grenade",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Cold Exposure"
+      ]
+     }
+    ],
+    "priority": [],
+    "notes": "Test fixture: these skills and supports are made up for the tests. Rampage is optional, but strong for getting around in the early game."
+   },
+   "passives": {
+    "main": [
+     59779,
+     97,
+     14254,
+     13081,
+     44605,
+     38779,
+     44836,
+     52442,
+     34061,
+     56910,
+     29328,
+     43201,
+     43383,
+     42350,
+     61438,
+     28510,
+     45969,
+     25374,
+     16168,
+     54232,
+     7721,
+     27726,
+     32416,
+     6529,
+     5710,
+     58528,
+     45363,
+     55478,
+     48006,
+     53443,
+     59767,
+     18742,
+     62732,
+     18629,
+     64327,
+     24880,
+     38501,
+     47796,
+     27108,
+     45916,
+     19330,
+     17294,
+     34340,
+     53589,
+     48670,
+     49231,
+     5049,
+     42177,
+     1865,
+     15494,
+     43584,
+     51299,
+     19802,
+     64399,
+     2511,
+     10247,
+     28370,
+     63526,
+     48635,
+     21755,
+     54127
+    ],
+    "mainOrder": [
+     {
+      "id": 44836,
+      "name": "Feel no Pain",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43383,
+      "name": "Exposed Wounds",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 7721,
+      "name": "Relentless",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 32416,
+      "name": "Sturdy Metal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 5710,
+      "name": "Brutal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 45363,
+      "name": "Smash",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 48006,
+      "name": "Devastation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 59767,
+      "name": "Reverberating Impact",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 62732,
+      "name": "Titan's Determination",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 64327,
+      "name": "Defender's Resolve",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 27108,
+      "name": "Mass Hysteria",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 34340,
+      "name": "Mass Rejuvenation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 42177,
+      "name": "Blurred Motion",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43584,
+      "name": "Flare",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 2511,
+      "name": "Sundering",
+      "type": "NOTABLE"
+     }
+    ],
+    "weaponSet1": [],
+    "weaponSet2": [],
+    "ascendancy": [
+     55536,
+     57819,
+     34882,
+     36728,
+     18146,
+     30996
+    ],
+    "ascendancyOrder": [
+     {
+      "id": 57819,
+      "name": "Integrated Efficiency",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 36728,
+      "name": "Thaumaturgical Infusion",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 30996,
+      "name": "Gem Studded",
+      "type": "ASCENDANCY_LARGE"
+     }
+    ],
+    "attributes": {
+     "42350": "int",
+     "61438": "str",
+     "28510": "int",
+     "45969": "str",
+     "25374": "int",
+     "16168": "str",
+     "54232": "int",
+     "53589": "str",
+     "48670": "int",
+     "51299": "str",
+     "10247": "int",
+     "28370": "str",
+     "63526": "int",
+     "48635": "str",
+     "21755": "int"
+    },
+    "jewels": [],
+    "notes": "Test fixture: attribute picks are whatever is short at the time; Intelligence while Frost Wall is in use."
+   }
+  },
+  {
+   "id": "3",
+   "title": "lvl 52 Swap",
+   "levels": {
+    "from": 52,
+    "to": 52
+   },
+   "summary": "Test fixture bracket: the swap to Comet on a staff, with the crossbow in weapon set 2.",
+   "equipment": {
+    "slots": {
+     "weapon": {
+      "name": "Gelid Staff",
+      "slug": "gelid-staff",
+      "unique": false,
+      "itemClass": "staff",
+      "mods": [
+       "+3 to Level of all Cold Spell Skills"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "helmet": {
+      "name": "Iron Crown",
+      "slug": "iron-crown",
+      "unique": false,
+      "itemClass": "helmet",
+      "mods": [
+       "+60 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "gloves": {
+      "name": "Suede Bracers",
+      "slug": "suede-bracers",
+      "unique": false,
+      "itemClass": "gloves",
+      "mods": [
+       "Adds 2 to 4 Physical Damage to Attacks"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "boots": {
+      "name": "Rough Greaves",
+      "slug": "rough-greaves",
+      "unique": false,
+      "itemClass": "boots",
+      "mods": [
+       "20% increased Movement Speed"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "belt": {
+      "name": "Rawhide Belt",
+      "slug": "rawhide-belt",
+      "unique": false,
+      "itemClass": "belt",
+      "mods": [
+       "+50 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "amulet": {
+      "name": "Crimson Amulet",
+      "slug": "crimson-amulet",
+      "unique": false,
+      "itemClass": "amulet",
+      "mods": [
+       "+20% to Fire Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringLeft": {
+      "name": "Topaz Ring",
+      "slug": "topaz-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Lightning Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringRight": {
+      "name": "Sapphire Ring",
+      "slug": "sapphire-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Cold Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm1": {
+      "name": "Thawing Charm",
+      "slug": "thawing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "weaponSet2": {
+      "name": "Bombard Crossbow",
+      "slug": "bombard-crossbow",
+      "unique": false,
+      "itemClass": "crossbow",
+      "mods": [
+       "40% increased Physical Damage"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "body": {
+      "name": "Scale Mail",
+      "slug": "scale-mail",
+      "unique": false,
+      "itemClass": "body-armour",
+      "mods": [
+       "+80 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "flask1": {
+      "name": "Transcendent Life Flask",
+      "slug": "transcendent-life-flask",
+      "unique": false,
+      "itemClass": "life-flask",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "flask2": {
+      "name": "Gargantuan Mana Flask",
+      "slug": "gargantuan-mana-flask",
+      "unique": false,
+      "itemClass": "mana-flask",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm2": {
+      "name": "Dousing Charm",
+      "slug": "dousing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm3": {
+      "name": "Silver Charm",
+      "slug": "silver-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     }
+    },
+    "priority": [],
+    "weaponSet2Note": null,
+    "notes": "Test fixture: this gear is made up for the tests."
+   },
+   "skills": {
+    "requirements": {
+     "str": 10,
+     "dex": 5,
+     "int": 65
+    },
+    "gems": [
+     {
+      "skill": "Comet",
+      "slug": "comet",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Arcane Surge",
+       "Cold Mastery",
+       "Cold Penetration",
+       "Burgeon II"
+      ]
+     },
+     {
+      "skill": "Voltaic Grenade",
+      "slug": "voltaic-grenade",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Aftershock II",
+       "Armour Break II",
+       "Ammo Conservation II",
+       "Biting Frost II"
+      ]
+     },
+     {
+      "skill": "Frost Wall",
+      "slug": "frost-wall",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Cold Exposure"
+      ]
+     },
+     {
+      "skill": "Temporal Chains",
+      "slug": "temporal-chains",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Abiding Hex",
+       "Ambush"
+      ]
+     },
+     {
+      "skill": "Thunderstorm",
+      "slug": "thunderstorm",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Astral Projection",
+       "Advancing Storm",
+       "Acrimony"
+      ]
+     },
+     {
+      "skill": "Elemental Invocation",
+      "slug": "elemental-invocation",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Thunderstorm",
+       "Advancing Storm",
+       "Biting Frost II"
+      ]
+     }
+    ],
+    "priority": [],
+    "notes": "Test fixture: these skills and supports are made up for the tests. Rampage is optional, but strong for getting around in the early game."
+   },
+   "passives": {
+    "main": [
+     59779,
+     97,
+     14254,
+     13081,
+     44605,
+     38779,
+     44836,
+     52442,
+     34061,
+     56910,
+     29328,
+     43201,
+     43383,
+     42350,
+     61438,
+     28510,
+     45969,
+     25374,
+     16168,
+     54232,
+     7721,
+     27726,
+     32416,
+     6529,
+     5710,
+     58528,
+     45363,
+     55478,
+     48006,
+     53443,
+     59767,
+     18742,
+     62732,
+     18629,
+     64327,
+     24880,
+     38501,
+     47796,
+     27108,
+     45916,
+     19330,
+     17294,
+     34340,
+     53589,
+     48670,
+     49231,
+     5049,
+     42177,
+     1865,
+     15494,
+     43584,
+     10247,
+     28370,
+     63526,
+     48635,
+     21755,
+     54127,
+     59915,
+     7741,
+     42500,
+     59881,
+     28556,
+     54417,
+     16489,
+     49657,
+     7628,
+     10909,
+     48568,
+     58109,
+     14340,
+     26786,
+     41646,
+     48401,
+     13241,
+     15507,
+     18882,
+     41031,
+     42250
+    ],
+    "mainOrder": [
+     {
+      "id": 44836,
+      "name": "Feel no Pain",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43383,
+      "name": "Exposed Wounds",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 7721,
+      "name": "Relentless",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 32416,
+      "name": "Sturdy Metal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 5710,
+      "name": "Brutal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 45363,
+      "name": "Smash",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 48006,
+      "name": "Devastation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 59767,
+      "name": "Reverberating Impact",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 62732,
+      "name": "Titan's Determination",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 64327,
+      "name": "Defender's Resolve",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 27108,
+      "name": "Mass Hysteria",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 34340,
+      "name": "Mass Rejuvenation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 42177,
+      "name": "Blurred Motion",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43584,
+      "name": "Flare",
+      "type": "NOTABLE"
+     }
+    ],
+    "weaponSet1": [],
+    "weaponSet2": [],
+    "ascendancy": [
+     55536,
+     57819,
+     34882,
+     36728,
+     18146,
+     30996
+    ],
+    "ascendancyOrder": [
+     {
+      "id": 57819,
+      "name": "Integrated Efficiency",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 36728,
+      "name": "Thaumaturgical Infusion",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 30996,
+      "name": "Gem Studded",
+      "type": "ASCENDANCY_LARGE"
+     }
+    ],
+    "attributes": {
+     "42350": "int",
+     "61438": "int",
+     "28510": "str",
+     "45969": "int",
+     "25374": "int",
+     "16168": "int",
+     "54232": "str",
+     "53589": "int",
+     "48670": "int",
+     "10247": "int",
+     "28370": "str",
+     "63526": "int",
+     "48635": "int",
+     "21755": "int",
+     "7741": "str",
+     "42500": "int",
+     "59881": "int",
+     "28556": "int",
+     "54417": "str",
+     "16489": "int",
+     "49657": "int",
+     "7628": "int",
+     "10909": "str",
+     "48568": "int",
+     "58109": "int",
+     "14340": "int",
+     "26786": "str",
+     "41646": "int",
+     "48401": "int",
+     "13241": "int",
+     "15507": "str",
+     "18882": "int",
+     "41031": "int",
+     "42250": "int"
+    },
+    "jewels": [],
+    "notes": "Test fixture: Intelligence for Comet."
+   }
+  },
+  {
+   "id": "4",
+   "title": "lvl 53-68",
+   "levels": {
+    "from": 53,
+    "to": 68
+   },
+   "summary": "Test fixture bracket: after the swap.",
+   "equipment": {
+    "slots": {
+     "weapon": {
+      "name": "Gelid Staff",
+      "slug": "gelid-staff",
+      "unique": false,
+      "itemClass": "staff",
+      "mods": [
+       "+3 to Level of all Cold Spell Skills"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "helmet": {
+      "name": "Iron Crown",
+      "slug": "iron-crown",
+      "unique": false,
+      "itemClass": "helmet",
+      "mods": [
+       "+60 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "gloves": {
+      "name": "Suede Bracers",
+      "slug": "suede-bracers",
+      "unique": false,
+      "itemClass": "gloves",
+      "mods": [
+       "Adds 2 to 4 Physical Damage to Attacks"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "boots": {
+      "name": "Rough Greaves",
+      "slug": "rough-greaves",
+      "unique": false,
+      "itemClass": "boots",
+      "mods": [
+       "20% increased Movement Speed"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "belt": {
+      "name": "Rawhide Belt",
+      "slug": "rawhide-belt",
+      "unique": false,
+      "itemClass": "belt",
+      "mods": [
+       "+50 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "amulet": {
+      "name": "Crimson Amulet",
+      "slug": "crimson-amulet",
+      "unique": false,
+      "itemClass": "amulet",
+      "mods": [
+       "+20% to Fire Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringLeft": {
+      "name": "Topaz Ring",
+      "slug": "topaz-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Lightning Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringRight": {
+      "name": "Sapphire Ring",
+      "slug": "sapphire-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Cold Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm1": {
+      "name": "Thawing Charm",
+      "slug": "thawing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "weaponSet2": {
+      "name": "Bombard Crossbow",
+      "slug": "bombard-crossbow",
+      "unique": false,
+      "itemClass": "crossbow",
+      "mods": [
+       "40% increased Physical Damage"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "body": {
+      "name": "Scale Mail",
+      "slug": "scale-mail",
+      "unique": false,
+      "itemClass": "body-armour",
+      "mods": [
+       "+80 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "flask1": {
+      "name": "Transcendent Life Flask",
+      "slug": "transcendent-life-flask",
+      "unique": false,
+      "itemClass": "life-flask",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "flask2": {
+      "name": "Gargantuan Mana Flask",
+      "slug": "gargantuan-mana-flask",
+      "unique": false,
+      "itemClass": "mana-flask",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm2": {
+      "name": "Dousing Charm",
+      "slug": "dousing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm3": {
+      "name": "Silver Charm",
+      "slug": "silver-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     }
+    },
+    "priority": [],
+    "weaponSet2Note": null,
+    "notes": "Test fixture: this gear is made up for the tests."
+   },
+   "skills": {
+    "requirements": {
+     "str": 10,
+     "dex": 5,
+     "int": 90
+    },
+    "gems": [
+     {
+      "skill": "Comet",
+      "slug": "comet",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Arcane Surge",
+       "Cold Mastery",
+       "Cold Penetration",
+       "Burgeon II",
+       "Catharsis"
+      ]
+     },
+     {
+      "skill": "Voltaic Grenade",
+      "slug": "voltaic-grenade",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Aftershock II",
+       "Armour Break II",
+       "Ammo Conservation II",
+       "Biting Frost II"
+      ]
+     },
+     {
+      "skill": "Frost Wall",
+      "slug": "frost-wall",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Cold Exposure",
+       "Clarity II",
+       "Commandment"
+      ]
+     },
+     {
+      "skill": "Temporal Chains",
+      "slug": "temporal-chains",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Abiding Hex",
+       "Ambush",
+       "Boundless Energy II"
+      ]
+     },
+     {
+      "skill": "Thunderstorm",
+      "slug": "thunderstorm",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Astral Projection",
+       "Advancing Storm",
+       "Acrimony"
+      ]
+     },
+     {
+      "skill": "Elemental Invocation",
+      "slug": "elemental-invocation",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Thunderstorm",
+       "Advancing Storm",
+       "Biting Frost II",
+       "Chaos Mastery"
+      ]
+     }
+    ],
+    "priority": [],
+    "notes": "Test fixture: these skills and supports are made up for the tests. Rampage is optional, but strong for getting around in the early game."
+   },
+   "passives": {
+    "main": [
+     59779,
+     97,
+     14254,
+     13081,
+     44605,
+     38779,
+     44836,
+     52442,
+     34061,
+     56910,
+     29328,
+     43201,
+     43383,
+     42350,
+     61438,
+     28510,
+     45969,
+     25374,
+     16168,
+     54232,
+     7721,
+     27726,
+     32416,
+     6529,
+     5710,
+     58528,
+     45363,
+     55478,
+     48006,
+     53443,
+     59767,
+     18742,
+     62732,
+     18629,
+     64327,
+     24880,
+     38501,
+     47796,
+     27108,
+     45916,
+     19330,
+     17294,
+     34340,
+     53589,
+     48670,
+     49231,
+     5049,
+     42177,
+     1865,
+     15494,
+     43584,
+     51299,
+     19802,
+     64399,
+     2511,
+     43461,
+     25990,
+     25753,
+     63268,
+     29372,
+     14205,
+     32932,
+     44419,
+     29788,
+     46060,
+     35265,
+     18374,
+     2964,
+     17762,
+     10247,
+     28370,
+     63526,
+     48635,
+     21755,
+     54127,
+     59915,
+     7741,
+     42500,
+     59881,
+     28556,
+     54417,
+     16489,
+     49657,
+     7628,
+     10909,
+     48568,
+     58109,
+     14340,
+     26786,
+     41646,
+     48401,
+     13241,
+     15507,
+     18882,
+     41031,
+     42250
+    ],
+    "mainOrder": [
+     {
+      "id": 44836,
+      "name": "Feel no Pain",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43383,
+      "name": "Exposed Wounds",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 7721,
+      "name": "Relentless",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 32416,
+      "name": "Sturdy Metal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 5710,
+      "name": "Brutal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 45363,
+      "name": "Smash",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 48006,
+      "name": "Devastation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 59767,
+      "name": "Reverberating Impact",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 62732,
+      "name": "Titan's Determination",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 64327,
+      "name": "Defender's Resolve",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 27108,
+      "name": "Mass Hysteria",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 34340,
+      "name": "Mass Rejuvenation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 42177,
+      "name": "Blurred Motion",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43584,
+      "name": "Flare",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 2511,
+      "name": "Sundering",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 25753,
+      "name": "Blazing Arms",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 29372,
+      "name": "Sudden Infuriation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 32932,
+      "name": "Ichlotl's Inferno",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 46060,
+      "name": "Voracious",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 17762,
+      "name": "Vengeance",
+      "type": "NOTABLE"
+     }
+    ],
+    "weaponSet1": [],
+    "weaponSet2": [],
+    "ascendancy": [
+     55536,
+     57819,
+     34882,
+     36728,
+     18146,
+     30996,
+     37397,
+     60287
+    ],
+    "ascendancyOrder": [
+     {
+      "id": 57819,
+      "name": "Integrated Efficiency",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 36728,
+      "name": "Thaumaturgical Infusion",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 30996,
+      "name": "Gem Studded",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 60287,
+      "name": "Implanted Gems",
+      "type": "ASCENDANCY_LARGE"
+     }
+    ],
+    "attributes": {
+     "42350": "int",
+     "61438": "int",
+     "28510": "str",
+     "45969": "int",
+     "25374": "int",
+     "16168": "int",
+     "54232": "str",
+     "53589": "int",
+     "48670": "int",
+     "51299": "int",
+     "35265": "str",
+     "10247": "int",
+     "28370": "int",
+     "63526": "int",
+     "48635": "str",
+     "21755": "int",
+     "7741": "int",
+     "42500": "int",
+     "59881": "str",
+     "28556": "int",
+     "54417": "int",
+     "16489": "int",
+     "49657": "str",
+     "7628": "int",
+     "10909": "int",
+     "48568": "int",
+     "58109": "str",
+     "14340": "int",
+     "26786": "int",
+     "41646": "int",
+     "48401": "str",
+     "13241": "int",
+     "15507": "int",
+     "18882": "int",
+     "41031": "str",
+     "42250": "int"
+    },
+    "jewels": [],
+    "notes": "Test fixture: Intelligence for Comet."
+   }
+  },
+  {
+   "id": "5",
+   "title": "Endgame",
+   "levels": null,
+   "summary": "Test fixture bracket: the end of the made-up guide.",
+   "equipment": {
+    "slots": {
+     "weapon": {
+      "name": "Gelid Staff",
+      "slug": "gelid-staff",
+      "unique": false,
+      "itemClass": "staff",
+      "mods": [
+       "+3 to Level of all Cold Spell Skills"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "helmet": {
+      "name": "Iron Crown",
+      "slug": "iron-crown",
+      "unique": false,
+      "itemClass": "helmet",
+      "mods": [
+       "+60 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "gloves": {
+      "name": "Suede Bracers",
+      "slug": "suede-bracers",
+      "unique": false,
+      "itemClass": "gloves",
+      "mods": [
+       "Adds 2 to 4 Physical Damage to Attacks"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "boots": {
+      "name": "Rough Greaves",
+      "slug": "rough-greaves",
+      "unique": false,
+      "itemClass": "boots",
+      "mods": [
+       "20% increased Movement Speed"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "belt": {
+      "name": "Rawhide Belt",
+      "slug": "rawhide-belt",
+      "unique": false,
+      "itemClass": "belt",
+      "mods": [
+       "+50 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "amulet": {
+      "name": "Crimson Amulet",
+      "slug": "crimson-amulet",
+      "unique": false,
+      "itemClass": "amulet",
+      "mods": [
+       "+20% to Fire Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringLeft": {
+      "name": "Topaz Ring",
+      "slug": "topaz-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Lightning Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "ringRight": {
+      "name": "Sapphire Ring",
+      "slug": "sapphire-ring",
+      "unique": false,
+      "itemClass": "ring",
+      "mods": [
+       "+20% to Cold Resistance"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm1": {
+      "name": "Thawing Charm",
+      "slug": "thawing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "weaponSet2": {
+      "name": "Bombard Crossbow",
+      "slug": "bombard-crossbow",
+      "unique": false,
+      "itemClass": "crossbow",
+      "mods": [
+       "40% increased Physical Damage"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "body": {
+      "name": "Scale Mail",
+      "slug": "scale-mail",
+      "unique": false,
+      "itemClass": "body-armour",
+      "mods": [
+       "+80 to maximum Life"
+      ],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "flask1": {
+      "name": "Transcendent Life Flask",
+      "slug": "transcendent-life-flask",
+      "unique": false,
+      "itemClass": "life-flask",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "flask2": {
+      "name": "Gargantuan Mana Flask",
+      "slug": "gargantuan-mana-flask",
+      "unique": false,
+      "itemClass": "mana-flask",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm2": {
+      "name": "Dousing Charm",
+      "slug": "dousing-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     },
+     "charm3": {
+      "name": "Silver Charm",
+      "slug": "silver-charm",
+      "unique": false,
+      "itemClass": "charm",
+      "mods": [],
+      "stats": {},
+      "runes": [],
+      "tradeQuery": null
+     }
+    },
+    "priority": [],
+    "weaponSet2Note": null,
+    "notes": "Test fixture: this gear is made up for the tests."
+   },
+   "skills": {
+    "requirements": {
+     "str": 10,
+     "dex": 5,
+     "int": 90
+    },
+    "gems": [
+     {
+      "skill": "Comet",
+      "slug": "comet",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Arcane Surge",
+       "Cold Mastery",
+       "Cold Penetration",
+       "Burgeon II",
+       "Catharsis"
+      ]
+     },
+     {
+      "skill": "Voltaic Grenade",
+      "slug": "voltaic-grenade",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Aftershock II",
+       "Armour Break II",
+       "Ammo Conservation II",
+       "Biting Frost II"
+      ]
+     },
+     {
+      "skill": "Frost Wall",
+      "slug": "frost-wall",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Cold Exposure",
+       "Clarity II",
+       "Commandment"
+      ]
+     },
+     {
+      "skill": "Temporal Chains",
+      "slug": "temporal-chains",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Abiding Hex",
+       "Ambush",
+       "Boundless Energy II"
+      ]
+     },
+     {
+      "skill": "Thunderstorm",
+      "slug": "thunderstorm",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Astral Projection",
+       "Advancing Storm",
+       "Acrimony"
+      ]
+     },
+     {
+      "skill": "Elemental Invocation",
+      "slug": "elemental-invocation",
+      "level": null,
+      "weaponSet": null,
+      "supports": [
+       "Thunderstorm",
+       "Advancing Storm",
+       "Biting Frost II",
+       "Chaos Mastery"
+      ]
+     }
+    ],
+    "priority": [],
+    "notes": "Test fixture: these skills and supports are made up for the tests. Rampage is optional, but strong for getting around in the early game."
+   },
+   "passives": {
+    "main": [
+     59779,
+     97,
+     14254,
+     13081,
+     44605,
+     38779,
+     44836,
+     52442,
+     34061,
+     56910,
+     29328,
+     43201,
+     43383,
+     42350,
+     61438,
+     28510,
+     45969,
+     25374,
+     16168,
+     54232,
+     7721,
+     27726,
+     32416,
+     6529,
+     5710,
+     58528,
+     45363,
+     55478,
+     48006,
+     53443,
+     59767,
+     18742,
+     62732,
+     18629,
+     64327,
+     24880,
+     38501,
+     47796,
+     27108,
+     45916,
+     19330,
+     17294,
+     34340,
+     53589,
+     48670,
+     49231,
+     5049,
+     42177,
+     1865,
+     15494,
+     43584,
+     51299,
+     19802,
+     64399,
+     2511,
+     43461,
+     25990,
+     25753,
+     63268,
+     29372,
+     14205,
+     32932,
+     44419,
+     29788,
+     46060,
+     35265,
+     18374,
+     2964,
+     17762,
+     6274,
+     34747,
+     24753,
+     41739,
+     20691,
+     60404,
+     48589,
+     7183,
+     45962,
+     15617,
+     31903,
+     37258,
+     45585,
+     17825,
+     55617,
+     19546,
+     18489,
+     13356,
+     6229,
+     10247,
+     28370,
+     63526,
+     48635,
+     21755,
+     54127,
+     59915,
+     7741,
+     42500,
+     59881,
+     28556,
+     54417,
+     16489,
+     49657,
+     7628,
+     10909,
+     48568,
+     58109,
+     14340,
+     26786,
+     41646,
+     48401,
+     13241,
+     15507,
+     18882,
+     41031,
+     42250
+    ],
+    "mainOrder": [
+     {
+      "id": 44836,
+      "name": "Feel no Pain",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43383,
+      "name": "Exposed Wounds",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 7721,
+      "name": "Relentless",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 32416,
+      "name": "Sturdy Metal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 5710,
+      "name": "Brutal",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 45363,
+      "name": "Smash",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 48006,
+      "name": "Devastation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 59767,
+      "name": "Reverberating Impact",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 62732,
+      "name": "Titan's Determination",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 64327,
+      "name": "Defender's Resolve",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 27108,
+      "name": "Mass Hysteria",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 34340,
+      "name": "Mass Rejuvenation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 42177,
+      "name": "Blurred Motion",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 43584,
+      "name": "Flare",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 2511,
+      "name": "Sundering",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 25753,
+      "name": "Blazing Arms",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 29372,
+      "name": "Sudden Infuriation",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 32932,
+      "name": "Ichlotl's Inferno",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 46060,
+      "name": "Voracious",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 17762,
+      "name": "Vengeance",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 24753,
+      "name": "Determined Precision",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 60404,
+      "name": "Perfect Opportunity",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 15617,
+      "name": "Heavy Drinker",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 17825,
+      "name": "Tactical Retreat",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 19546,
+      "name": "Favourable Odds",
+      "type": "NOTABLE"
+     },
+     {
+      "id": 6229,
+      "name": "Push the Advantage",
+      "type": "NOTABLE"
+     }
+    ],
+    "weaponSet1": [],
+    "weaponSet2": [],
+    "ascendancy": [
+     55536,
+     57819,
+     34882,
+     36728,
+     18146,
+     30996,
+     37397,
+     60287
+    ],
+    "ascendancyOrder": [
+     {
+      "id": 57819,
+      "name": "Integrated Efficiency",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 36728,
+      "name": "Thaumaturgical Infusion",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 30996,
+      "name": "Gem Studded",
+      "type": "ASCENDANCY_LARGE"
+     },
+     {
+      "id": 60287,
+      "name": "Implanted Gems",
+      "type": "ASCENDANCY_LARGE"
+     }
+    ],
+    "attributes": {
+     "42350": "int",
+     "61438": "int",
+     "28510": "str",
+     "45969": "int",
+     "25374": "int",
+     "16168": "int",
+     "54232": "str",
+     "53589": "int",
+     "48670": "int",
+     "51299": "int",
+     "35265": "str",
+     "31903": "int",
+     "37258": "int",
+     "10247": "int",
+     "28370": "str",
+     "63526": "int",
+     "48635": "int",
+     "21755": "int",
+     "7741": "str",
+     "42500": "int",
+     "59881": "int",
+     "28556": "int",
+     "54417": "str",
+     "16489": "int",
+     "49657": "int",
+     "7628": "int",
+     "10909": "str",
+     "48568": "int",
+     "58109": "int",
+     "14340": "int",
+     "26786": "str",
+     "41646": "int",
+     "48401": "int",
+     "13241": "int",
+     "15507": "str",
+     "18882": "int",
+     "41031": "int",
+     "42250": "int"
+    },
+    "jewels": [],
+    "notes": ""
+   }
+  }
+ ],
+ "questRewards": [
+  {
+   "act": "Act 1",
+   "area": "Clearfell",
+   "quest": "Beira of the Rotten Pack",
+   "reward": "+10% to Cold Resistance"
+  },
+  {
+   "act": "Act 1",
+   "area": "Ogham Manor",
+   "quest": "Candlemass, the Living Rite",
+   "reward": "+20 to maximum Life"
+  },
+  {
+   "act": "Act 2",
+   "area": "The Spires of Deshar",
+   "quest": "Sisters of Garukhan",
+   "reward": "+10% to Lightning Resistance"
+  }
+ ],
+ "pobCode": null
+}

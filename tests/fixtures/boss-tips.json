@@ -1,0 +1,494 @@
+{
+ "about": "TEST FIXTURE: made-up boss tips (not real advice). The bosses and their areas are the game's; every danger, step and source is made up for the tests.",
+ "readOn": [
+  "2026-12-02"
+ ],
+ "classNotesFor": {
+  "class": "Mercenary",
+  "words": "crossbow Mercenary builds",
+  "why": "Test fixture."
+ },
+ "bosses": [
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Rathbreaker",
+   "area": "Vastiri Outskirts",
+   "required": true,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 1: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 1.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 1.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-1",
+       "quote": "Fixture quote 1.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": []
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Rudja, the Dread Engineer",
+   "area": "Mawdun Mine",
+   "required": true,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 2: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 2.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 2.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-2",
+       "quote": "Fixture quote 2.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": []
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Balbala, the Traitor",
+   "area": "Traitor's Passage",
+   "required": false,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 3: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 3.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 3.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-3",
+       "quote": "Fixture quote 3.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": []
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Jamanra, the Risen King",
+   "area": "The Halani Gates",
+   "required": true,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 4: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 4.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 4.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-4",
+       "quote": "Fixture quote 4.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": []
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Iktab, the Deathlord & Ekbab, Ancient Steed",
+   "area": "The Bone Pits",
+   "required": true,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 5: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 5.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 5.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-5",
+       "quote": "Fixture quote 5.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": []
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Kabala, Constrictor Queen",
+   "area": "Keth",
+   "required": false,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 6: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 6.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 6.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-6",
+       "quote": "Fixture quote 6.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": []
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Azarian, the Forsaken Son",
+   "area": "Buried Shrines",
+   "required": true,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 7: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 7.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 7.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-7",
+       "quote": "Fixture quote 7.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": []
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Zalmarath, the Colossus",
+   "area": "The Titan Grotto",
+   "required": true,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 8: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 8.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 8.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-8",
+       "quote": "Fixture quote 8.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": []
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Tor Gul, the Defiler",
+   "area": "The Spires of Deshar",
+   "required": true,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 9: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 9.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 9.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-9",
+       "quote": "Fixture quote 9.",
+       "patch": "0.2",
+       "updated": "2025-04-07",
+       "page": "Updated April 7, 2025, written for patch 0.2",
+       "pageNote": "Updated April 7, 2025",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": [
+    {
+     "what": "Fixture class note: reloading takes time.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture class step: reload while the boss is winding up.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/class-note",
+       "quote": "Fixture class quote.",
+       "patch": "0.5.5",
+       "updated": "2026-09-04",
+       "page": "Updated September 4, 2026, written for patch 0.5.5",
+       "pageNote": "Updated September 4, 2026 (Patch 0.5.5)",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": "Act 2",
+   "actOrder": 2,
+   "actTitle": null,
+   "boss": "Jamanra, the Abomination",
+   "area": "The Dreadnaught",
+   "required": true,
+   "reward": null,
+   "note": null,
+   "dangers": [
+    {
+     "what": "Fixture danger 10: a slow attack with a clear warning.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture step 10.1: watch which side the attack comes from.",
+       "sources": [
+        0
+       ]
+      },
+      {
+       "text": "Fixture step 10.2: move out before it lands.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/boss-10",
+       "quote": "Fixture quote 10.",
+       "patch": null,
+       "updated": "2026-11-24",
+       "page": "Updated November 24, 2026",
+       "pageNote": "Updated November 24, 2026",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "classNotes": [
+    {
+     "what": "Fixture class note: reloading takes time.",
+     "confidence": "confirmed",
+     "steps": [
+      {
+       "text": "Fixture class step: reload while the boss is winding up.",
+       "sources": [
+        0
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "site": "Test fixture",
+       "url": "https://example.invalid/class-note",
+       "quote": "Fixture class quote.",
+       "patch": "0.5.5",
+       "updated": "2026-09-04",
+       "page": "Updated September 4, 2026, written for patch 0.5.5",
+       "pageNote": "Updated September 4, 2026 (Patch 0.5.5)",
+       "readOn": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "removed": []
+}
